@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán cao cấp 2 — Bộ đề số 490 (IUH) | Giải chi tiết &amp; Thi thử</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">IUH</div>
+        <div class="brand-text">
+          <h1>Toán cao cấp 2 — Bộ đề số 490</h1>
+          <p>Kỳ thi HK1 (2025 – 2026) • Ngày thi 03/12/2025 • 23 câu trắc nghiệm</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Chế độ học tập">
+        <button type="button" class="mode-tab active" data-mode="study" role="tab" aria-selected="true">
+          📖 Ôn tập &amp; Lời giải
+        </button>
+        <button type="button" class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">
+          ⏱ Thi thử 60 phút
+        </button>
+        <button type="button" class="mode-tab" data-mode="key" role="tab" aria-selected="false">
+          📋 Bảng đáp án nhanh
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Đổi giao diện sáng tối">
+          <span aria-hidden="true">🌙</span><span>Giao diện tối</span>
+        </button>
+        <button type="button" class="icon-btn" id="printBtn" aria-label="In đề và lời giải">
+          <span aria-hidden="true">🖨</span><span>In / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Điều hướng câu hỏi">
+      <section class="sidebar-card">
+        <h2 class="sidebar-card-title">
+          <span>Bảng câu hỏi</span>
+          <span>01 – 23</span>
+        </h2>
+        <div id="navGrid" class="nav-grid"></div>
+        <div class="nav-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--success)"></span>Đúng / Đáp án</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--primary)"></span>Đã chọn</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--danger)"></span>Sai</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--warning); border-radius:999px;"></span>Đánh dấu</span>
+        </div>
+      </section>
+
+      <section id="sidebarModeCard" class="sidebar-card"></section>
+    </aside>
+
+    <main id="mainContent" class="main-column"></main>
+  </div>
+
+  <footer class="footer">
+    <span>Phòng khảo thí &amp; Đảm bảo chất lượng - IUH • Mã đề: HK1 (2025 - 2026) CK_TCC 2_DH_03.12.2025_T5-6_2 (Bộ đề 490)</span>
+    <span>Hoạt động hoàn toàn ngoại tuyến (Offline-ready) • Công thức &amp; đáp án đã được kiểm chứng</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
