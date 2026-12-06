@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán cao cấp 2 — Bộ đề số 490 (IUH) | Giải chi tiết &amp; Thi thử</title>
+  <title>Toán cao cấp 2 (IUH) — Ngân hàng Đề thi &amp; Lời giải chi tiết</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,8 +18,8 @@
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">IUH</div>
         <div class="brand-text">
-          <h1>Toán cao cấp 2 — Bộ đề số 490</h1>
-          <p>Kỳ thi HK1 (2025 – 2026) • Ngày thi 03/12/2025 • 23 câu trắc nghiệm</p>
+          <h1 id="brandTitle">Toán cao cấp 2 — Bộ đề số 490</h1>
+          <p id="brandSubtitle">Ngân hàng đề thi IUH • Đề 490 &amp; Đề 447 • Giải chi tiết &amp; Thi thử</p>
         </div>
       </div>
 
@@ -48,10 +48,12 @@
 
   <div class="app-shell">
     <aside class="sidebar" aria-label="Điều hướng câu hỏi">
+      <section id="sidebarExamSwitcher" class="sidebar-card"></section>
+
       <section class="sidebar-card">
         <h2 class="sidebar-card-title">
           <span>Bảng câu hỏi</span>
-          <span>01 – 23</span>
+          <span id="navRangeLabel">01 – 23</span>
         </h2>
         <div id="navGrid" class="nav-grid"></div>
         <div class="nav-legend">
@@ -69,7 +71,7 @@
   </div>
 
   <footer class="footer">
-    <span>Phòng khảo thí &amp; Đảm bảo chất lượng - IUH • Mã đề: HK1 (2025 - 2026) CK_TCC 2_DH_03.12.2025_T5-6_2 (Bộ đề 490)</span>
+    <span id="footerMeta">Phòng khảo thí &amp; Đảm bảo chất lượng - IUH • Ngân hàng bộ đề Toán cao cấp 2 (490 &amp; 447)</span>
     <span>Hoạt động hoàn toàn ngoại tuyến (Offline-ready) • Công thức &amp; đáp án đã được kiểm chứng</span>
   </footer>
 

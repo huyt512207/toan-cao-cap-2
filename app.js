@@ -1,35 +1,37 @@
 /* ==========================================================================
-   Toán cao cấp 2 — Bộ đề số 490 (IUH)
-   Interactive Study, 60-Min Timed Quiz & Quick Answer Key Controller
+   Toán cao cấp 2 (IUH) — Ngân hàng Đề thi & Lời giải chi tiết
+   Multi-Exam Interactive Study, 60-Min Timed Quiz & Quick Answer Key Controller
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "tcc2_de490_state_v1";
+  const LEGACY_STORAGE_KEY = "tcc2_de490_state_v1";
+  const EXAM_STORAGE_PREFIX = "tcc2_exam_state_v2_";
+  const ACTIVE_EXAM_KEY = "tcc2_active_exam_v2";
   const THEME_KEY = "tcc2_de490_theme_v1";
 
-  const meta = window.EXAM_META;
+  const examSets =
+    window.EXAM_SETS && window.EXAM_SETS.length
+      ? window.EXAM_SETS
+      : [{ id: "490", meta: window.EXAM_META, questions: window.EXAM_QUESTIONS }];
   const topics = window.EXAM_TOPICS;
-  const questions = window.EXAM_QUESTIONS;
+  const examMap = new Map(examSets.map((s) => [s.id, s]));
 
   const state = {
+    activeExamId: examSets[0].id,
     mode: "study", // 'study' | 'quiz' | 'key'
     activeQuestionId: 1,
     topicFilter: "ALL",
     searchQuery: "",
     wrongOnlyFilter: false,
     selfTestHidden: false,
-    expandedSolutions: new Set([1]),
-    studyPicks: {},
-    quizAnswers: {},
-    flaggedQuestions: new Set(),
-    quizSubmitted: false,
-    confirmSubmitPending: false,
-    secondsLeft: meta.durationMinutes * 60,
     timerRunning: false,
     timerIntervalId: null,
-    theme: "light"
+    linkCopied: false,
+    copyTimerId: null,
+    theme: "light",
+    examStates: {}
   };
 
   function stripHtml(html) {
@@ -47,18 +49,104 @@
   }
 
   const searchableCache = new Map();
-  questions.forEach((q) => {
-    const text = [
-      `cau ${q.id}`,
-      String(q.id),
-      q.topic,
-      q.shortAnswer,
-      stripHtml(q.promptHtml),
-      q.options.map((o) => stripHtml(o.html)).join(" "),
-      q.steps.map((s) => `${s.title} ${stripHtml(s.bodyHtml)}`).join(" ")
-    ].join(" ");
-    searchableCache.set(q.id, normalizeText(text));
+  examSets.forEach((exam) => {
+    exam.questions.forEach((q) => {
+      const text = [
+        `cau ${q.id}`,
+        String(q.id),
+        q.topic,
+        q.shortAnswer,
+        stripHtml(q.promptHtml),
+        q.options.map((o) => stripHtml(o.html)).join(" "),
+        q.steps.map((s) => `${s.title} ${stripHtml(s.bodyHtml)}`).join(" "),
+        q.casioHtml ? stripHtml(q.casioHtml) : "",
+        q.tip || ""
+      ].join(" ");
+      searchableCache.set(`${exam.id}:${q.id}`, normalizeText(text));
+    });
   });
+
+  function createDefaultExamState(exam) {
+    return {
+      expandedSolutions: new Set([1]),
+      studyPicks: {},
+      quizAnswers: {},
+      flaggedQuestions: new Set(),
+      quizSubmitted: false,
+      confirmSubmitPending: false,
+      secondsLeft: exam.meta.durationMinutes * 60
+    };
+  }
+
+  function currentExam() {
+    return examMap.get(state.activeExamId) || examSets[0];
+  }
+
+  function currentMeta() {
+    return currentExam().meta;
+  }
+
+  function currentQuestions() {
+    return currentExam().questions;
+  }
+
+  function currentExamState() {
+    const exam = currentExam();
+    if (!state.examStates[exam.id]) {
+      state.examStates[exam.id] = createDefaultExamState(exam);
+    }
+    return state.examStates[exam.id];
+  }
+
+  function parseExamIdFromUrl() {
+    try {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (hash) {
+        const hashParams = new URLSearchParams(hash);
+        const hDe = hashParams.get("de");
+        if (hDe && examMap.has(hDe)) return hDe;
+        if (examMap.has(hash)) return hash;
+      }
+      const searchParams = new URLSearchParams(window.location.search || "");
+      const sDe = searchParams.get("de");
+      if (sDe && examMap.has(sDe)) return sDe;
+    } catch (_err) {
+      // Ignore malformed URL parameters
+    }
+    return null;
+  }
+
+  function syncUrlHash(examId) {
+    const targetHash = `#de=${examId}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+  }
+
+  function hydrateExamState(exam, rawJson) {
+    const es = createDefaultExamState(exam);
+    if (!rawJson) return es;
+    try {
+      const parsed = JSON.parse(rawJson);
+      if (parsed && typeof parsed === "object") {
+        if (parsed.quizAnswers && typeof parsed.quizAnswers === "object") {
+          es.quizAnswers = parsed.quizAnswers;
+        }
+        if (Array.isArray(parsed.flaggedQuestions)) {
+          es.flaggedQuestions = new Set(parsed.flaggedQuestions);
+        }
+        if (typeof parsed.quizSubmitted === "boolean") {
+          es.quizSubmitted = parsed.quizSubmitted;
+        }
+        if (typeof parsed.secondsLeft === "number" && parsed.secondsLeft >= 0) {
+          es.secondsLeft = parsed.secondsLeft;
+        }
+      }
+    } catch (_err) {
+      // Ignore corrupt storage data
+    }
+    return es;
+  }
 
   function loadStorage() {
     try {
@@ -69,43 +157,48 @@
         state.theme = "dark";
       }
 
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          if (parsed.quizAnswers && typeof parsed.quizAnswers === "object") {
-            state.quizAnswers = parsed.quizAnswers;
-          }
-          if (Array.isArray(parsed.flaggedQuestions)) {
-            state.flaggedQuestions = new Set(parsed.flaggedQuestions);
-          }
-          if (typeof parsed.quizSubmitted === "boolean") {
-            state.quizSubmitted = parsed.quizSubmitted;
-          }
-          if (typeof parsed.secondsLeft === "number" && parsed.secondsLeft >= 0) {
-            state.secondsLeft = parsed.secondsLeft;
-          }
+      examSets.forEach((exam) => {
+        let raw = localStorage.getItem(EXAM_STORAGE_PREFIX + exam.id);
+        if (!raw && exam.id === "490") {
+          raw = localStorage.getItem(LEGACY_STORAGE_KEY);
         }
+        state.examStates[exam.id] = hydrateExamState(exam, raw);
+      });
+
+      const urlExamId = parseExamIdFromUrl();
+      const savedExamId = localStorage.getItem(ACTIVE_EXAM_KEY);
+      if (urlExamId) {
+        state.activeExamId = urlExamId;
+      } else if (savedExamId && examMap.has(savedExamId)) {
+        state.activeExamId = savedExamId;
+      } else {
+        state.activeExamId = examSets[0].id;
       }
     } catch (_err) {
-      // Ignore localStorage restrictions under strict browser privacy policies
+      examSets.forEach((exam) => {
+        state.examStates[exam.id] = createDefaultExamState(exam);
+      });
     }
   }
 
-  function saveStorage() {
+  function saveExamStorage(examId) {
+    const id = examId || state.activeExamId;
+    const es = state.examStates[id];
+    if (!es) return;
     try {
       localStorage.setItem(THEME_KEY, state.theme);
+      localStorage.setItem(ACTIVE_EXAM_KEY, state.activeExamId);
       localStorage.setItem(
-        STORAGE_KEY,
+        EXAM_STORAGE_PREFIX + id,
         JSON.stringify({
-          quizAnswers: state.quizAnswers,
-          flaggedQuestions: Array.from(state.flaggedQuestions),
-          quizSubmitted: state.quizSubmitted,
-          secondsLeft: state.secondsLeft
+          quizAnswers: es.quizAnswers,
+          flaggedQuestions: Array.from(es.flaggedQuestions),
+          quizSubmitted: es.quizSubmitted,
+          secondsLeft: es.secondsLeft
         })
       );
     } catch (_err) {
-      // Ignore write errors
+      // Ignore storage write errors
     }
   }
 
@@ -131,14 +224,16 @@
   }
 
   function startTimer() {
-    if (state.timerRunning || state.quizSubmitted) return;
+    const es = currentExamState();
+    if (state.timerRunning || es.quizSubmitted) return;
     state.timerRunning = true;
     state.timerIntervalId = window.setInterval(() => {
-      if (state.secondsLeft > 0) {
-        state.secondsLeft -= 1;
+      const activeEs = currentExamState();
+      if (activeEs.secondsLeft > 0) {
+        activeEs.secondsLeft -= 1;
         updateTimerDom();
-        if (state.secondsLeft % 5 === 0) {
-          saveStorage();
+        if (activeEs.secondsLeft % 5 === 0) {
+          saveExamStorage();
         }
       } else {
         stopTimer();
@@ -154,56 +249,120 @@
       window.clearInterval(state.timerIntervalId);
       state.timerIntervalId = null;
     }
-    saveStorage();
+    saveExamStorage();
   }
 
   function updateTimerDom() {
+    const es = currentExamState();
     const el = document.getElementById("quizTimerDisplay");
     if (el) {
-      el.textContent = formatTime(state.secondsLeft);
-      el.classList.toggle("is-urgent", state.secondsLeft <= 300 && !state.quizSubmitted);
+      el.textContent = formatTime(es.secondsLeft);
+      el.classList.toggle("is-urgent", es.secondsLeft <= 300 && !es.quizSubmitted);
     }
   }
 
   function resetQuiz() {
     stopTimer();
-    state.quizAnswers = {};
-    state.flaggedQuestions.clear();
-    state.quizSubmitted = false;
-    state.confirmSubmitPending = false;
+    const es = currentExamState();
+    es.quizAnswers = {};
+    es.flaggedQuestions.clear();
+    es.quizSubmitted = false;
+    es.confirmSubmitPending = false;
+    es.secondsLeft = currentMeta().durationMinutes * 60;
     state.wrongOnlyFilter = false;
-    state.secondsLeft = meta.durationMinutes * 60;
-    saveStorage();
+    saveExamStorage();
     renderAll();
   }
 
   function submitQuiz(force) {
-    const answeredCount = Object.keys(state.quizAnswers).length;
-    if (!force && answeredCount < questions.length && !state.confirmSubmitPending) {
-      state.confirmSubmitPending = true;
+    const es = currentExamState();
+    const questions = currentQuestions();
+    const answeredCount = Object.keys(es.quizAnswers).length;
+    if (!force && answeredCount < questions.length && !es.confirmSubmitPending) {
+      es.confirmSubmitPending = true;
       renderSidebar();
       return;
     }
     stopTimer();
-    state.quizSubmitted = true;
-    state.confirmSubmitPending = false;
-    saveStorage();
+    es.quizSubmitted = true;
+    es.confirmSubmitPending = false;
+    saveExamStorage();
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function selectExam(examId, skipHashUpdate) {
+    if (!examMap.has(examId) || examId === state.activeExamId) return;
+    stopTimer();
+    state.activeExamId = examId;
+    state.activeQuestionId = 1;
+    state.topicFilter = "ALL";
+    state.searchQuery = "";
+    state.wrongOnlyFilter = false;
+    state.linkCopied = false;
+    saveExamStorage(examId);
+    if (!skipHashUpdate) {
+      syncUrlHash(examId);
+    }
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function copyShareLink() {
+    syncUrlHash(state.activeExamId);
+    const shareUrl = window.location.href;
+
+    const markCopied = () => {
+      state.linkCopied = true;
+      if (state.copyTimerId) window.clearTimeout(state.copyTimerId);
+      renderMain();
+      state.copyTimerId = window.setTimeout(() => {
+        state.linkCopied = false;
+        renderMain();
+      }, 2200);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(shareUrl)
+        .then(markCopied)
+        .catch(() => fallbackCopy(shareUrl, markCopied));
+    } else {
+      fallbackCopy(shareUrl, markCopied);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      onSuccess();
+    } catch (_err) {
+      // Ignore if clipboard blocked
+    }
+  }
+
   function getFilteredQuestions() {
+    const questions = currentQuestions();
+    const es = currentExamState();
     const qNorm = normalizeText(state.searchQuery.trim());
     return questions.filter((q) => {
       if (state.topicFilter !== "ALL" && q.topic !== state.topicFilter) {
         return false;
       }
-      if (state.mode === "quiz" && state.quizSubmitted && state.wrongOnlyFilter) {
-        const picked = state.quizAnswers[q.id];
+      if (state.mode === "quiz" && es.quizSubmitted && state.wrongOnlyFilter) {
+        const picked = es.quizAnswers[q.id];
         if (picked === q.answer) return false;
       }
       if (qNorm) {
-        const hay = searchableCache.get(q.id) || "";
+        const hay = searchableCache.get(`${state.activeExamId}:${q.id}`) || "";
         if (!hay.includes(qNorm)) return false;
       }
       return true;
@@ -211,6 +370,8 @@
   }
 
   function getQuizStats() {
+    const questions = currentQuestions();
+    const es = currentExamState();
     let correct = 0;
     let answered = 0;
     const byTopic = {};
@@ -220,7 +381,7 @@
 
     questions.forEach((q) => {
       byTopic[q.topic].total += 1;
-      const picked = state.quizAnswers[q.id];
+      const picked = es.quizAnswers[q.id];
       if (picked) {
         answered += 1;
         if (picked === q.answer) {
@@ -234,6 +395,32 @@
     return { correct, answered, total: questions.length, score10, byTopic };
   }
 
+  function renderHeaderMeta() {
+    const meta = currentMeta();
+    const questions = currentQuestions();
+    document.title = `${meta.subject} — Bộ đề ${meta.setNumber} (IUH) | Giải chi tiết & Thi thử`;
+
+    const brandTitle = document.getElementById("brandTitle");
+    if (brandTitle) {
+      brandTitle.textContent = `${meta.subject} — Bộ đề số ${meta.setNumber}`;
+    }
+
+    const brandSubtitle = document.getElementById("brandSubtitle");
+    if (brandSubtitle) {
+      brandSubtitle.textContent = `Ngày thi ${meta.date} • ${questions.length} câu trắc nghiệm • ${examSets.length} bộ đề IUH`;
+    }
+
+    const navRangeLabel = document.getElementById("navRangeLabel");
+    if (navRangeLabel) {
+      navRangeLabel.textContent = `01 – ${String(questions.length).padStart(2, "0")}`;
+    }
+
+    const footerMeta = document.getElementById("footerMeta");
+    if (footerMeta) {
+      footerMeta.textContent = `${meta.department} • Mã đề: ${meta.examCode} (Bộ đề ${meta.setNumber})`;
+    }
+  }
+
   function renderHeaderTabs() {
     document.querySelectorAll(".mode-tab").forEach((btn) => {
       const m = btn.getAttribute("data-mode");
@@ -243,6 +430,36 @@
   }
 
   function renderSidebar() {
+    const meta = currentMeta();
+    const questions = currentQuestions();
+    const es = currentExamState();
+
+    const sidebarSwitcher = document.getElementById("sidebarExamSwitcher");
+    if (sidebarSwitcher) {
+      sidebarSwitcher.innerHTML = `
+        <h2 class="sidebar-card-title">
+          <span>Chọn bộ đề</span>
+          <span>${examSets.length} đề</span>
+        </h2>
+        <div class="sidebar-exam-list">
+          ${examSets
+            .map(
+              (set) => `
+              <button
+                type="button"
+                class="sidebar-exam-btn ${set.id === state.activeExamId ? "active" : ""}"
+                data-select-exam="${set.id}"
+              >
+                <span>Bộ đề ${set.meta.setNumber} (${set.meta.date})</span>
+                <span class="sidebar-exam-count">${set.questions.length} câu</span>
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
     const navGrid = document.getElementById("navGrid");
     if (navGrid) {
       navGrid.innerHTML = questions
@@ -251,12 +468,12 @@
           if (state.activeQuestionId === q.id && state.mode !== "key") {
             classes.push("is-active");
           }
-          if (state.flaggedQuestions.has(q.id)) {
+          if (es.flaggedQuestions.has(q.id)) {
             classes.push("is-flagged");
           }
-          const picked = state.mode === "quiz" ? state.quizAnswers[q.id] : state.studyPicks[q.id];
+          const picked = state.mode === "quiz" ? es.quizAnswers[q.id] : es.studyPicks[q.id];
           if (state.mode === "quiz") {
-            if (state.quizSubmitted) {
+            if (es.quizSubmitted) {
               classes.push(picked === q.answer ? "is-correct" : "is-wrong");
             } else if (picked) {
               classes.push("is-selected");
@@ -283,8 +500,8 @@
       const unanswered = stats.total - stats.answered;
 
       let submitBlock = "";
-      if (!state.quizSubmitted) {
-        if (state.confirmSubmitPending) {
+      if (!es.quizSubmitted) {
+        if (es.confirmSubmitPending) {
           submitBlock = `
             <div class="scan-warning" style="margin-bottom:10px;">
               Còn <b>${unanswered}</b> câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài?
@@ -320,13 +537,13 @@
       sidebarModeCard.innerHTML = `
         <h3 class="sidebar-card-title">
           <span>Đồng hồ thi thử</span>
-          <span>60 phút</span>
+          <span>Đề ${meta.setNumber}</span>
         </h3>
-        <div id="quizTimerDisplay" class="timer-display ${state.secondsLeft <= 300 && !state.quizSubmitted ? "is-urgent" : ""}">
-          ${formatTime(state.secondsLeft)}
+        <div id="quizTimerDisplay" class="timer-display ${es.secondsLeft <= 300 && !es.quizSubmitted ? "is-urgent" : ""}">
+          ${formatTime(es.secondsLeft)}
         </div>
         ${
-          !state.quizSubmitted
+          !es.quizSubmitted
             ? `<div class="btn-row" style="margin-bottom:12px;">
                 <button type="button" class="btn btn-sm" id="toggleTimerBtn" style="flex:1;">
                   ${state.timerRunning ? "⏸ Tạm dừng" : "▶ Bắt đầu"}
@@ -344,12 +561,12 @@
         </div>
         <div class="stat-row" style="margin-bottom:12px;">
           <span>Đánh dấu xem lại</span>
-          <strong>${state.flaggedQuestions.size} câu</strong>
+          <strong>${es.flaggedQuestions.size} câu</strong>
         </div>
         ${submitBlock}
       `;
     } else {
-      const expandedCount = state.expandedSolutions.size;
+      const expandedCount = es.expandedSolutions.size;
       sidebarModeCard.innerHTML = `
         <h3 class="sidebar-card-title">
           <span>Thông tin đề thi</span>
@@ -364,8 +581,8 @@
           <strong>${meta.date}</strong>
         </div>
         <div class="stat-row">
-          <span>Thời gian:</span>
-          <strong>${meta.durationMinutes} phút</strong>
+          <span>Số câu hỏi:</span>
+          <strong>${questions.length} câu</strong>
         </div>
         <div class="stat-row" style="margin-bottom:12px;">
           <span>Đang mở lời giải:</span>
@@ -380,10 +597,47 @@
     }
   }
 
+  function renderExamSwitcherBar() {
+    return `
+      <section class="exam-switcher" aria-label="Chọn bộ đề thi">
+        <div class="exam-switcher-head">
+          <span class="exam-switcher-title">Ngân hàng bộ đề Toán cao cấp 2 (IUH)</span>
+          <button type="button" class="btn btn-sm copy-link-btn ${state.linkCopied ? "is-copied" : ""}" id="copyLinkBtn">
+            ${state.linkCopied ? "✓ Đã sao chép link đề này" : "🔗 Sao chép link đề này"}
+          </button>
+        </div>
+        <div class="exam-switch-grid">
+          ${examSets
+            .map(
+              (set) => `
+              <button
+                type="button"
+                class="exam-switch-btn ${set.id === state.activeExamId ? "active" : ""}"
+                data-select-exam="${set.id}"
+              >
+                <span class="exam-switch-badge">Đề ${set.meta.setNumber}</span>
+                <span class="exam-switch-info">
+                  <div class="exam-switch-name">${set.meta.examCode}</div>
+                  <div class="exam-switch-meta">Ngày thi: ${set.meta.date} • ${set.questions.length} câu • ${set.meta.durationMinutes} phút</div>
+                </span>
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
   function renderMain() {
     const main = document.getElementById("mainContent");
     if (!main) return;
 
+    const meta = currentMeta();
+    const questions = currentQuestions();
+    const es = currentExamState();
+
+    const switcherHtml = renderExamSwitcherBar();
     const bannerHtml = `
       <section class="exam-banner" aria-label="Thông tin kỳ thi">
         <div class="banner-kicker">${meta.university}</div>
@@ -394,21 +648,23 @@
           <span class="meta-chip">Thời gian: ${meta.durationMinutes} phút</span>
           <span class="meta-chip">Số câu: ${meta.totalQuestions} câu trắc nghiệm</span>
         </div>
-        <div class="banner-note">
-          <strong>Ghi chú bản scan:</strong> ${meta.scanNote}
-        </div>
+        ${
+          meta.scanNote
+            ? `<div class="banner-note"><strong>Ghi chú tài liệu:</strong> ${meta.scanNote}</div>`
+            : ""
+        }
       </section>
     `;
 
     if (state.mode === "key") {
-      main.innerHTML = bannerHtml + renderQuickKeyView();
+      main.innerHTML = switcherHtml + bannerHtml + renderQuickKeyView();
       return;
     }
 
     let resultHtml = "";
-    if (state.mode === "quiz" && state.quizSubmitted) {
+    if (state.mode === "quiz" && es.quizSubmitted) {
       const stats = getQuizStats();
-      const usedSecs = meta.durationMinutes * 60 - state.secondsLeft;
+      const usedSecs = meta.durationMinutes * 60 - es.secondsLeft;
       const topicCards = topics
         .map((t) => {
           const item = stats.byTopic[t];
@@ -425,7 +681,7 @@
         <section class="result-banner" aria-label="Kết quả bài thi">
           <div class="result-header">
             <div>
-              <h3 style="margin:0 0 4px; font-size:18px;">Kết quả chấm điểm tự động</h3>
+              <h3 style="margin:0 0 4px; font-size:18px;">Kết quả chấm điểm tự động — Bộ đề ${meta.setNumber}</h3>
               <div style="font-size:13.5px; color:var(--text-muted);">
                 Thời gian làm bài: ${formatTime(usedSecs)} • Đã trả lời ${stats.answered}/${stats.total} câu
               </div>
@@ -473,7 +729,7 @@
         : `
           <div class="toolbar-actions">
             ${
-              state.quizSubmitted
+              es.quizSubmitted
                 ? `<button type="button" class="btn btn-sm" id="expandAllBtn">Mở hết lời giải</button>
                    <button type="button" class="btn btn-sm" id="collapseAllBtn">Thu gọn hết</button>`
                 : `<span style="font-size:13px; color:var(--text-muted);">Chọn trực tiếp A/B/C/D trên từng câu hỏi</span>`
@@ -490,7 +746,7 @@
               type="search"
               id="searchInput"
               class="search-input"
-              placeholder="Tìm số câu hoặc từ khóa (vd: chéo hóa, hạng, 15...)"
+              placeholder="Tìm số câu hoặc từ khóa (vd: chéo hóa, casio, 15...)"
               value="${escapeAttr(state.searchQuery)}"
             />
           </div>
@@ -506,21 +762,22 @@
         ? filtered.map((q) => renderQuestionCard(q)).join("")
         : `<div class="empty-state">Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại. <br/><button type="button" class="btn btn-sm" id="clearFiltersBtn" style="margin-top:10px;">Xóa bộ lọc</button></div>`;
 
-    main.innerHTML = `${bannerHtml}${resultHtml}<div class="main-column">${toolbarHtml}<div class="questions-list">${cardsHtml}</div></div>`;
+    main.innerHTML = `${switcherHtml}${bannerHtml}${resultHtml}<div class="main-column">${toolbarHtml}<div class="questions-list">${cardsHtml}</div></div>`;
   }
 
   function renderQuestionCard(q) {
+    const es = currentExamState();
     const isQuiz = state.mode === "quiz";
-    const picked = isQuiz ? state.quizAnswers[q.id] : state.studyPicks[q.id];
+    const picked = isQuiz ? es.quizAnswers[q.id] : es.studyPicks[q.id];
     const canRevealAnswer =
-      (isQuiz && state.quizSubmitted) ||
-      (!isQuiz && (!state.selfTestHidden || Boolean(picked) || state.expandedSolutions.has(q.id)));
-    const canToggleSolution = !isQuiz || state.quizSubmitted;
-    const isSolutionOpen = canToggleSolution && state.expandedSolutions.has(q.id);
-    const isFlagged = state.flaggedQuestions.has(q.id);
+      (isQuiz && es.quizSubmitted) ||
+      (!isQuiz && (!state.selfTestHidden || Boolean(picked) || es.expandedSolutions.has(q.id)));
+    const canToggleSolution = !isQuiz || es.quizSubmitted;
+    const isSolutionOpen = canToggleSolution && es.expandedSolutions.has(q.id);
+    const isFlagged = es.flaggedQuestions.has(q.id);
 
     let statusPill = "";
-    if (isQuiz && state.quizSubmitted) {
+    if (isQuiz && es.quizSubmitted) {
       if (picked === q.answer) {
         statusPill = `<span class="q-status-pill correct">✓ Đúng (${q.answer})</span>`;
       } else if (picked) {
@@ -539,7 +796,7 @@
       statusPill = `<span class="q-status-pill neutral">Đang ẩn đáp án</span>`;
     }
 
-    const interactiveOptions = (isQuiz && !state.quizSubmitted) || (!isQuiz && state.selfTestHidden);
+    const interactiveOptions = (isQuiz && !es.quizSubmitted) || (!isQuiz && state.selfTestHidden);
 
     const optionsHtml = q.options
       .map((opt) => {
@@ -600,6 +857,14 @@
               )
               .join("")}
           </div>
+          ${
+            q.casioHtml
+              ? `<div class="solution-casio">
+                  <div class="casio-heading">🧮 Cách bấm máy Casio / Giải nhanh</div>
+                  <div>${q.casioHtml}</div>
+                </div>`
+              : ""
+          }
           ${q.tip ? `<div class="solution-tip">💡 <strong>Mẹo giải nhanh:</strong> ${q.tip}</div>` : ""}
         </div>
       `
@@ -627,6 +892,8 @@
   }
 
   function renderQuickKeyView() {
+    const meta = currentMeta();
+    const questions = currentQuestions();
     const topicCounts = {};
     topics.forEach((t) => (topicCounts[t] = 0));
     questions.forEach((q) => (topicCounts[q.topic] += 1));
@@ -670,10 +937,10 @@
         <div class="topic-bars">${barsHtml}</div>
       </section>
 
-      <section class="key-card" aria-label="Bảng đáp án nhanh 23 câu">
+      <section class="key-card" aria-label="Bảng đáp án nhanh">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <h3 style="margin:0 0 4px; font-size:17px;">Bảng đáp án nhanh (Câu 1 – Câu 23)</h3>
+            <h3 style="margin:0 0 4px; font-size:17px;">Bảng đáp án nhanh (Câu 1 – Câu ${questions.length})</h3>
             <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
               Nhấn vào bất kỳ dòng nào để mở ngay đề bài và lời giải chi tiết của câu đó.
             </p>
@@ -700,6 +967,7 @@
 
   function renderAll() {
     applyTheme();
+    renderHeaderMeta();
     renderHeaderTabs();
     renderSidebar();
     renderMain();
@@ -714,12 +982,14 @@
   }
 
   function jumpToQuestion(id, openSolution) {
+    const questions = currentQuestions();
+    const es = currentExamState();
     state.activeQuestionId = id;
     if (state.mode === "key") {
       state.mode = "study";
     }
     if (openSolution) {
-      state.expandedSolutions.add(id);
+      es.expandedSolutions.add(id);
     }
     const q = questions.find((item) => item.id === id);
     if (q && state.topicFilter !== "ALL" && state.topicFilter !== q.topic) {
@@ -741,7 +1011,28 @@
   }
 
   function bindEvents() {
+    window.addEventListener("hashchange", () => {
+      const urlExamId = parseExamIdFromUrl();
+      if (urlExamId && urlExamId !== state.activeExamId) {
+        selectExam(urlExamId, true);
+      }
+    });
+
     document.addEventListener("click", (e) => {
+      const examBtn = e.target.closest("[data-select-exam]");
+      if (examBtn) {
+        const nextId = examBtn.getAttribute("data-select-exam");
+        if (nextId) {
+          selectExam(nextId, false);
+        }
+        return;
+      }
+
+      if (e.target.closest("#copyLinkBtn")) {
+        copyShareLink();
+        return;
+      }
+
       const modeBtn = e.target.closest(".mode-tab");
       if (modeBtn) {
         const nextMode = modeBtn.getAttribute("data-mode");
@@ -754,14 +1045,16 @@
 
       if (e.target.closest("#themeToggleBtn")) {
         state.theme = state.theme === "dark" ? "light" : "dark";
-        saveStorage();
+        saveExamStorage();
         applyTheme();
         return;
       }
 
       if (e.target.closest("#printBtn") || e.target.closest("#printKeyBtn")) {
+        const questions = currentQuestions();
+        const es = currentExamState();
         if (state.mode === "study") {
-          questions.forEach((q) => state.expandedSolutions.add(q.id));
+          questions.forEach((q) => es.expandedSolutions.add(q.id));
           renderMain();
         }
         window.print();
@@ -799,8 +1092,9 @@
 
       const optBtn = e.target.closest("[data-opt][data-q]");
       if (optBtn) {
+        const es = currentExamState();
         const canSelect =
-          (state.mode === "quiz" && !state.quizSubmitted) ||
+          (state.mode === "quiz" && !es.quizSubmitted) ||
           (state.mode === "study" && state.selfTestHidden);
         if (!canSelect) return;
 
@@ -808,11 +1102,11 @@
         const optKey = optBtn.getAttribute("data-opt");
         state.activeQuestionId = qId;
         if (state.mode === "quiz") {
-          state.quizAnswers[qId] = optKey;
-          state.confirmSubmitPending = false;
-          saveStorage();
+          es.quizAnswers[qId] = optKey;
+          es.confirmSubmitPending = false;
+          saveExamStorage();
         } else {
-          state.studyPicks[qId] = optKey;
+          es.studyPicks[qId] = optKey;
         }
         renderSidebar();
         renderMain();
@@ -821,12 +1115,13 @@
 
       const toggleSolBtn = e.target.closest("[data-toggle-sol]");
       if (toggleSolBtn) {
+        const es = currentExamState();
         const qId = Number(toggleSolBtn.getAttribute("data-toggle-sol"));
         state.activeQuestionId = qId;
-        if (state.expandedSolutions.has(qId)) {
-          state.expandedSolutions.delete(qId);
+        if (es.expandedSolutions.has(qId)) {
+          es.expandedSolutions.delete(qId);
         } else {
-          state.expandedSolutions.add(qId);
+          es.expandedSolutions.add(qId);
         }
         renderSidebar();
         renderMain();
@@ -835,37 +1130,40 @@
 
       const flagBtn = e.target.closest("[data-flag]");
       if (flagBtn) {
+        const es = currentExamState();
         const qId = Number(flagBtn.getAttribute("data-flag"));
-        if (state.flaggedQuestions.has(qId)) {
-          state.flaggedQuestions.delete(qId);
+        if (es.flaggedQuestions.has(qId)) {
+          es.flaggedQuestions.delete(qId);
         } else {
-          state.flaggedQuestions.add(qId);
+          es.flaggedQuestions.add(qId);
         }
-        saveStorage();
+        saveExamStorage();
         renderSidebar();
         renderMain();
         return;
       }
 
       if (e.target.closest("#expandAllBtn")) {
-        questions.forEach((q) => state.expandedSolutions.add(q.id));
+        const es = currentExamState();
+        currentQuestions().forEach((q) => es.expandedSolutions.add(q.id));
         renderSidebar();
         renderMain();
         return;
       }
 
       if (e.target.closest("#collapseAllBtn")) {
-        state.expandedSolutions.clear();
+        currentExamState().expandedSolutions.clear();
         renderSidebar();
         renderMain();
         return;
       }
 
       if (e.target.closest("#toggleSelfTestBtn")) {
+        const es = currentExamState();
         state.selfTestHidden = !state.selfTestHidden;
         if (state.selfTestHidden) {
-          state.expandedSolutions.clear();
-          state.studyPicks = {};
+          es.expandedSolutions.clear();
+          es.studyPicks = {};
         }
         renderSidebar();
         renderMain();
@@ -899,7 +1197,7 @@
       }
 
       if (e.target.closest("#cancelSubmitBtn")) {
-        state.confirmSubmitPending = false;
+        currentExamState().confirmSubmitPending = false;
         renderSidebar();
         return;
       }
