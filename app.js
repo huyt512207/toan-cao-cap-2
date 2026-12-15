@@ -875,7 +875,7 @@
         <div class="q-header">
           <div class="q-header-left">
             <span class="q-number">Câu ${q.id}</span>
-            <span class="q-topic-tag">${q.topic}</span>
+            <span class="q-topic-tag">${q.topic}</span>${q.matrixItem ? `<span class="q-topic-tag q-matrix-tag">Ma trận ${q.matrixItem}</span>` : ""}
           </div>
           ${statusPill}
         </div>
@@ -919,7 +919,7 @@
         (q) => `
         <tr data-open-question="${q.id}" title="Nhấn để xem đề và lời giải chi tiết Câu ${q.id}">
           <td><strong>Câu ${String(q.id).padStart(2, "0")}</strong></td>
-          <td><span class="q-topic-tag">${q.topic}</span></td>
+          <td><span class="q-topic-tag">${q.topic}</span>${q.matrixItem ? `<span class="q-topic-tag q-matrix-tag">Ma trận ${q.matrixItem}</span>` : ""}</td>
           <td><span class="ans-badge">${q.answer}</span></td>
           <td>${q.shortAnswer}</td>
           <td style="color:var(--primary); font-weight:600; white-space:nowrap;">Xem giải →</td>

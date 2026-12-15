@@ -782,6 +782,14 @@ a:hover {
   border-radius: 999px;
 }
 
+.q-matrix-tag {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--navy);
+  background: var(--navy-soft);
+  border-color: var(--border-strong);
+}
+
 .q-status-pill {
   font-size: 12px;
   font-weight: 700;

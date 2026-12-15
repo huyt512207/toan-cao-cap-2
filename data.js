@@ -112,6 +112,7 @@
     {
       id: 1,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 6: Tính định thức (có tham số)",
       answer: "D",
       shortAnswer: "Phương trình f(x) = 0 có 3 nghiệm phân biệt {-3, 0, 3}",
       promptHtml:
@@ -168,6 +169,7 @@
     {
       id: 2,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 7: Điều kiện để ma trận khả nghịch",
       answer: "B",
       shortAnswer: "∀x ∈ ℝ vì det(B) = x² + 1 > 0",
       promptHtml:
@@ -212,6 +214,7 @@
     {
       id: 3,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 1–2: Phép nhân ma trận / lũy thừa",
       answer: "B",
       shortAnswer: "AB xác định (cỡ 5×2), BA không xác định",
       promptHtml:
@@ -257,6 +260,7 @@
     {
       id: 4,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 4: Tính hạng ma trận (có tham số)",
       answer: "B",
       shortAnswer: "m = 6 ∨ m = 3",
       promptHtml:
@@ -321,6 +325,7 @@
     {
       id: 5,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 8: Tính chất của định thức",
       answer: "A",
       shortAnswer: "det(A) = 0 hoặc 9",
       promptHtml:
@@ -353,6 +358,7 @@
     {
       id: 6,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 5: Tính định thức (không tham số)",
       answer: "B",
       shortAnswer: "Δ = −10",
       promptHtml:
@@ -422,6 +428,7 @@
     {
       id: 7,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 3: Tính hạng ma trận (không tham số)",
       answer: "D",
       shortAnswer: "r(A) = 2",
       promptHtml:
@@ -463,6 +470,7 @@
     {
       id: 8,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 13: Tìm hạng của hệ vector",
       answer: "A",
       shortAnswer: "r = 2",
       promptHtml:
@@ -515,6 +523,7 @@
     {
       id: 9,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 14: Điều kiện tham số để hệ vector độc lập tuyến tính",
       answer: "D",
       shortAnswer: "m ≠ −1 ∧ m ≠ 6",
       promptHtml:
@@ -552,6 +561,7 @@
     {
       id: 10,
       topic: "Chương 2: Hệ phương trình tuyến tính",
+      matrixItem: "Câu 10: Giải hệ phương trình",
       answer: "B",
       shortAnswer: "x = 1 + 3α, y = α, z = 0; α ∈ ℝ",
       promptHtml:
@@ -594,6 +604,7 @@
     {
       id: 11,
       topic: "Chương 2: Hệ phương trình tuyến tính",
+      matrixItem: "Câu 12: Hệ phương trình có tham số (3 ẩn)",
       answer: "B",
       shortAnswer: "m = −1 ∨ m = 2",
       promptHtml:
@@ -645,6 +656,7 @@
     {
       id: 12,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 18: Cho ma trận chuyển cơ sở, tìm tọa độ",
       answer: "B",
       shortAnswer: "[x]_U = (1 −1 −1)ᵀ",
       promptHtml:
@@ -693,6 +705,7 @@
     {
       id: 13,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 19: Cơ sở của không gian sinh bởi hệ vector",
       answer: "A",
       shortAnswer: "{u₁, u₃}",
       promptHtml:
@@ -727,6 +740,7 @@
     {
       id: 14,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 15: Tọa độ vector theo cơ sở (không tham số)",
       answer: "C",
       shortAnswer: "[x]_U = (−3 −13 11)ᵀ",
       promptHtml:
@@ -769,6 +783,7 @@
     {
       id: 15,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 17: Ma trận chuyển cơ sở U → V",
       answer: "C",
       shortAnswer: "[[4, 0, −1], [−1, 4, 4], [−1, −1, −2]]",
       promptHtml:
@@ -870,6 +885,7 @@
     {
       id: 16,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 20: Số chiều và cơ sở của không gian nghiệm",
       answer: "B",
       shortAnswer: "2 chiều, cơ sở {u=(−2;−2;1;0), v=(0;2;0;1)}",
       promptHtml:
@@ -927,6 +943,7 @@
     {
       id: 17,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 16: Tọa độ vector theo cơ sở (có tham số)",
       answer: "B",
       shortAnswer: "x₁ = −m, x₂ = −m, x₃ = m",
       promptHtml:
@@ -972,6 +989,7 @@
     {
       id: 18,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 25: Tìm đa thức đặc trưng",
       answer: "D",
       shortAnswer: "P_A(λ) = −(λ − 2)(λ − 5)(λ − 1)",
       promptHtml:
@@ -1016,6 +1034,7 @@
     {
       id: 19,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 27: Cơ sở không gian con riêng (vector riêng)",
       answer: "B",
       shortAnswer: "x = (0; 0; 1)",
       promptHtml:
@@ -1063,6 +1082,7 @@
     {
       id: 20,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 21: Cho f và cặp cơ sở, tìm [f]",
       answer: "A",
       shortAnswer: "[[−7, −4, 0], [−9, −6, −1], [6, 5, 2]]",
       promptHtml:
@@ -1161,6 +1181,7 @@
     {
       id: 21,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 24: Tìm f(u) khi biết [f] và u",
       answer: "B",
       shortAnswer: "f(u) = (m − 1; m)",
       promptHtml:
@@ -1205,6 +1226,7 @@
     {
       id: 22,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 28: Chéo hóa ma trận vuông",
       answer: "D",
       shortAnswer: "A = [[−3, 0, 0], [0, 9, 6], [0, −4, −1]]",
       promptHtml:
@@ -1311,6 +1333,7 @@
     {
       id: 23,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 23: Cho f(xᵢ) = yᵢ, tìm f",
       answer: "B",
       shortAnswer: "[[0, −11, −5], [2, 8, 3], [−3, −11, −4]]",
       scanNote:
@@ -1430,6 +1453,7 @@
     {
       id: 1,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 1–2: Phép nhân ma trận / lũy thừa",
       answer: "D",
       shortAnswer: "20100 (= 1 + 2 + … + 200)",
       promptHtml:
@@ -1469,6 +1493,7 @@
     {
       id: 2,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 6: Tính định thức (có tham số)",
       answer: "A",
       shortAnswer: "Δ = 2m²",
       promptHtml:
@@ -1525,6 +1550,7 @@
     {
       id: 3,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 3: Tính hạng ma trận (không tham số)",
       answer: "A",
       shortAnswer: "r(A) = 4 (vì det(A) = −450 ≠ 0)",
       promptHtml:
@@ -1587,6 +1613,7 @@
     {
       id: 4,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 8: Tính chất của định thức",
       answer: "B",
       shortAnswer: "1/12",
       promptHtml:
@@ -1624,6 +1651,7 @@
     {
       id: 5,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 7: Điều kiện để ma trận khả nghịch",
       answer: "D",
       shortAnswer: "∀x ∈ ℝ",
       promptHtml:
@@ -1669,6 +1697,7 @@
     {
       id: 6,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 5: Tính định thức (không tham số)",
       answer: "D",
       shortAnswer: "Δ = −50",
       promptHtml:
@@ -1719,6 +1748,7 @@
     {
       id: 7,
       topic: "Chương 1: Ma trận, định thức, hạng",
+      matrixItem: "Câu 4: Tính hạng ma trận (có tham số)",
       answer: "D",
       shortAnswer: "m = 0",
       promptHtml:
@@ -1769,6 +1799,7 @@
     {
       id: 8,
       topic: "Chương 2: Hệ phương trình tuyến tính",
+      matrixItem: "Câu 12: Hệ phương trình có tham số (3 ẩn)",
       answer: "C",
       shortAnswer: "m ≠ 1",
       promptHtml:
@@ -1813,6 +1844,7 @@
     {
       id: 9,
       topic: "Chương 2: Hệ phương trình tuyến tính",
+      matrixItem: "Câu 10: Giải hệ phương trình",
       answer: "D",
       shortAnswer: "x = −2, y = 1 + α, z = α; α ∈ ℝ",
       promptHtml:
@@ -1864,6 +1896,7 @@
     {
       id: 10,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 20: Số chiều và cơ sở của không gian nghiệm",
       answer: "B",
       shortAnswer: "Số chiều bằng 0",
       promptHtml:
@@ -1920,6 +1953,7 @@
     {
       id: 11,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 17: Ma trận chuyển cơ sở U → V",
       answer: "A",
       shortAnswer: "[[−8, 2, 1], [0, 1, −7], [1, 0, −2]]",
       promptHtml:
@@ -1986,6 +2020,7 @@
     {
       id: 12,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 14: Điều kiện tham số để hệ vector độc lập tuyến tính",
       answer: "A",
       shortAnswer: "m ≠ −2 ∧ m ≠ 1",
       promptHtml:
@@ -2030,6 +2065,7 @@
     {
       id: 13,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 18: Cho ma trận chuyển cơ sở, tìm tọa độ",
       answer: "B",
       shortAnswer: "[x]_V = (−10 6 2)ᵀ",
       promptHtml:
@@ -2074,6 +2110,7 @@
     {
       id: 14,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 19: Cơ sở của không gian sinh bởi hệ vector",
       answer: "A",
       shortAnswer: "{u₁, u₂, u₃}",
       promptHtml:
@@ -2108,6 +2145,7 @@
     {
       id: 15,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 13: Tìm hạng của hệ vector",
       answer: "A",
       shortAnswer: "Không có giá trị m (vì luôn có r = 3)",
       promptHtml:
@@ -2161,6 +2199,7 @@
     {
       id: 16,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 16: Tọa độ vector theo cơ sở (có tham số)",
       answer: "A",
       shortAnswer: "x₁ = −3, x₂ = m − 1, x₃ = 2",
       promptHtml:
@@ -2206,6 +2245,7 @@
     {
       id: 17,
       topic: "Chương 3: Không gian vector",
+      matrixItem: "Câu 13: Tìm hạng của hệ vector",
       answer: "C",
       shortAnswer: "r = 2",
       promptHtml:
@@ -2264,6 +2304,7 @@
     {
       id: 18,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 28: Chéo hóa ma trận vuông",
       answer: "A",
       shortAnswer: "A = [[8, 4, 0], [−6, −2, 0], [6, −1, −3]]",
       promptHtml:
@@ -2355,6 +2396,7 @@
     {
       id: 19,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 25: Tìm đa thức đặc trưng",
       answer: "B",
       shortAnswer: "P_A(λ) = λ(λ² + 1)(λ − 2)",
       promptHtml:
@@ -2405,6 +2447,7 @@
     {
       id: 20,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 22: Cho [f], tìm biểu thức của f",
       answer: "A",
       shortAnswer: "f(x; y) = (x; y)",
       promptHtml:
@@ -2450,6 +2493,7 @@
     {
       id: 21,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 26: Tìm trị riêng",
       answer: "B",
       shortAnswer: "|λ₁| + |λ₃| = |−2| + |1| = 3",
       promptHtml:
@@ -2496,6 +2540,7 @@
     {
       id: 22,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 27: Cơ sở không gian con riêng (vector riêng)",
       answer: "D",
       shortAnswer: "x = (0; 2; −1)",
       promptHtml:
@@ -2543,6 +2588,7 @@
     {
       id: 23,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 24: Tìm f(u) khi biết [f] và u",
       answer: "D",
       shortAnswer: "f(u) = (3; −2)",
       promptHtml:
@@ -2596,6 +2642,7 @@
     {
       id: 24,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 23: Cho f(xᵢ) = yᵢ, tìm f",
       answer: "D",
       shortAnswer: "[[0, −11, −5], [2, 8, 3], [−3, −11, −4]]",
       scanNote:
@@ -2689,6 +2736,7 @@
     {
       id: 25,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
+      matrixItem: "Câu 21: Cho f và cặp cơ sở, tìm [f]",
       answer: "B",
       shortAnswer: "[[−16, 8, 13], [−19, 10, 11], [12, −7, −1]]",
       promptHtml:
