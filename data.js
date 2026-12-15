@@ -102,17 +102,16 @@
   };
 
   window.EXAM_TOPICS = [
-    "Định thức & Ma trận",
-    "Hệ phương trình tuyến tính",
-    "Không gian vector & Cơ sở",
-    "Trị riêng & Chéo hóa",
-    "Ánh xạ tuyến tính"
+    "Chương 1: Ma trận, định thức, hạng",
+    "Chương 2: Hệ phương trình tuyến tính",
+    "Chương 3: Không gian vector",
+    "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa"
   ];
 
   const exam490Questions = [
     {
       id: 1,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "D",
       shortAnswer: "Phương trình f(x) = 0 có 3 nghiệm phân biệt {-3, 0, 3}",
       promptHtml:
@@ -168,7 +167,7 @@
 
     {
       id: 2,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "B",
       shortAnswer: "∀x ∈ ℝ vì det(B) = x² + 1 > 0",
       promptHtml:
@@ -212,7 +211,7 @@
 
     {
       id: 3,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "B",
       shortAnswer: "AB xác định (cỡ 5×2), BA không xác định",
       promptHtml:
@@ -257,7 +256,7 @@
 
     {
       id: 4,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "B",
       shortAnswer: "m = 6 ∨ m = 3",
       promptHtml:
@@ -321,7 +320,7 @@
 
     {
       id: 5,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "A",
       shortAnswer: "det(A) = 0 hoặc 9",
       promptHtml:
@@ -353,7 +352,7 @@
 
     {
       id: 6,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "B",
       shortAnswer: "Δ = −10",
       promptHtml:
@@ -422,7 +421,7 @@
 
     {
       id: 7,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "D",
       shortAnswer: "r(A) = 2",
       promptHtml:
@@ -463,7 +462,7 @@
 
     {
       id: 8,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "r = 2",
       promptHtml:
@@ -515,7 +514,7 @@
 
     {
       id: 9,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "D",
       shortAnswer: "m ≠ −1 ∧ m ≠ 6",
       promptHtml:
@@ -552,7 +551,7 @@
 
     {
       id: 10,
-      topic: "Hệ phương trình tuyến tính",
+      topic: "Chương 2: Hệ phương trình tuyến tính",
       answer: "B",
       shortAnswer: "x = 1 + 3α, y = α, z = 0; α ∈ ℝ",
       promptHtml:
@@ -594,7 +593,7 @@
 
     {
       id: 11,
-      topic: "Hệ phương trình tuyến tính",
+      topic: "Chương 2: Hệ phương trình tuyến tính",
       answer: "B",
       shortAnswer: "m = −1 ∨ m = 2",
       promptHtml:
@@ -645,7 +644,7 @@
 
     {
       id: 12,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "B",
       shortAnswer: "[x]_U = (1 −1 −1)ᵀ",
       promptHtml:
@@ -693,7 +692,7 @@
 
     {
       id: 13,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "{u₁, u₃}",
       promptHtml:
@@ -727,7 +726,7 @@
 
     {
       id: 14,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "C",
       shortAnswer: "[x]_U = (−3 −13 11)ᵀ",
       promptHtml:
@@ -769,7 +768,7 @@
 
     {
       id: 15,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "C",
       shortAnswer: "[[4, 0, −1], [−1, 4, 4], [−1, −1, −2]]",
       promptHtml:
@@ -870,7 +869,7 @@
 
     {
       id: 16,
-      topic: "Hệ phương trình tuyến tính",
+      topic: "Chương 3: Không gian vector",
       answer: "B",
       shortAnswer: "2 chiều, cơ sở {u=(−2;−2;1;0), v=(0;2;0;1)}",
       promptHtml:
@@ -927,7 +926,7 @@
 
     {
       id: 17,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "B",
       shortAnswer: "x₁ = −m, x₂ = −m, x₃ = m",
       promptHtml:
@@ -972,7 +971,7 @@
 
     {
       id: 18,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "D",
       shortAnswer: "P_A(λ) = −(λ − 2)(λ − 5)(λ − 1)",
       promptHtml:
@@ -1016,7 +1015,7 @@
 
     {
       id: 19,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "B",
       shortAnswer: "x = (0; 0; 1)",
       promptHtml:
@@ -1063,7 +1062,7 @@
 
     {
       id: 20,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "A",
       shortAnswer: "[[−7, −4, 0], [−9, −6, −1], [6, 5, 2]]",
       promptHtml:
@@ -1161,7 +1160,7 @@
 
     {
       id: 21,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "B",
       shortAnswer: "f(u) = (m − 1; m)",
       promptHtml:
@@ -1205,7 +1204,7 @@
 
     {
       id: 22,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "D",
       shortAnswer: "A = [[−3, 0, 0], [0, 9, 6], [0, −4, −1]]",
       promptHtml:
@@ -1311,7 +1310,7 @@
 
     {
       id: 23,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "B",
       shortAnswer: "[[0, −11, −5], [2, 8, 3], [−3, −11, −4]]",
       scanNote:
@@ -1430,7 +1429,7 @@
   const exam447Questions = [
     {
       id: 1,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "D",
       shortAnswer: "20100 (= 1 + 2 + … + 200)",
       promptHtml:
@@ -1469,7 +1468,7 @@
 
     {
       id: 2,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "A",
       shortAnswer: "Δ = 2m²",
       promptHtml:
@@ -1525,7 +1524,7 @@
 
     {
       id: 3,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "A",
       shortAnswer: "r(A) = 4 (vì det(A) = −450 ≠ 0)",
       promptHtml:
@@ -1587,7 +1586,7 @@
 
     {
       id: 4,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "B",
       shortAnswer: "1/12",
       promptHtml:
@@ -1624,7 +1623,7 @@
 
     {
       id: 5,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "D",
       shortAnswer: "∀x ∈ ℝ",
       promptHtml:
@@ -1669,7 +1668,7 @@
 
     {
       id: 6,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "D",
       shortAnswer: "Δ = −50",
       promptHtml:
@@ -1719,7 +1718,7 @@
 
     {
       id: 7,
-      topic: "Định thức & Ma trận",
+      topic: "Chương 1: Ma trận, định thức, hạng",
       answer: "D",
       shortAnswer: "m = 0",
       promptHtml:
@@ -1769,7 +1768,7 @@
 
     {
       id: 8,
-      topic: "Hệ phương trình tuyến tính",
+      topic: "Chương 2: Hệ phương trình tuyến tính",
       answer: "C",
       shortAnswer: "m ≠ 1",
       promptHtml:
@@ -1813,7 +1812,7 @@
 
     {
       id: 9,
-      topic: "Hệ phương trình tuyến tính",
+      topic: "Chương 2: Hệ phương trình tuyến tính",
       answer: "D",
       shortAnswer: "x = −2, y = 1 + α, z = α; α ∈ ℝ",
       promptHtml:
@@ -1864,7 +1863,7 @@
 
     {
       id: 10,
-      topic: "Hệ phương trình tuyến tính",
+      topic: "Chương 3: Không gian vector",
       answer: "B",
       shortAnswer: "Số chiều bằng 0",
       promptHtml:
@@ -1920,7 +1919,7 @@
 
     {
       id: 11,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "[[−8, 2, 1], [0, 1, −7], [1, 0, −2]]",
       promptHtml:
@@ -1986,7 +1985,7 @@
 
     {
       id: 12,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "m ≠ −2 ∧ m ≠ 1",
       promptHtml:
@@ -2030,7 +2029,7 @@
 
     {
       id: 13,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "B",
       shortAnswer: "[x]_V = (−10 6 2)ᵀ",
       promptHtml:
@@ -2074,7 +2073,7 @@
 
     {
       id: 14,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "{u₁, u₂, u₃}",
       promptHtml:
@@ -2108,7 +2107,7 @@
 
     {
       id: 15,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "Không có giá trị m (vì luôn có r = 3)",
       promptHtml:
@@ -2161,7 +2160,7 @@
 
     {
       id: 16,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "A",
       shortAnswer: "x₁ = −3, x₂ = m − 1, x₃ = 2",
       promptHtml:
@@ -2206,7 +2205,7 @@
 
     {
       id: 17,
-      topic: "Không gian vector & Cơ sở",
+      topic: "Chương 3: Không gian vector",
       answer: "C",
       shortAnswer: "r = 2",
       promptHtml:
@@ -2264,7 +2263,7 @@
 
     {
       id: 18,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "A",
       shortAnswer: "A = [[8, 4, 0], [−6, −2, 0], [6, −1, −3]]",
       promptHtml:
@@ -2355,7 +2354,7 @@
 
     {
       id: 19,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "B",
       shortAnswer: "P_A(λ) = λ(λ² + 1)(λ − 2)",
       promptHtml:
@@ -2405,7 +2404,7 @@
 
     {
       id: 20,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "A",
       shortAnswer: "f(x; y) = (x; y)",
       promptHtml:
@@ -2450,7 +2449,7 @@
 
     {
       id: 21,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "B",
       shortAnswer: "|λ₁| + |λ₃| = |−2| + |1| = 3",
       promptHtml:
@@ -2496,7 +2495,7 @@
 
     {
       id: 22,
-      topic: "Trị riêng & Chéo hóa",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "D",
       shortAnswer: "x = (0; 2; −1)",
       promptHtml:
@@ -2543,7 +2542,7 @@
 
     {
       id: 23,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "D",
       shortAnswer: "f(u) = (3; −2)",
       promptHtml:
@@ -2596,7 +2595,7 @@
 
     {
       id: 24,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "D",
       shortAnswer: "[[0, −11, −5], [2, 8, 3], [−3, −11, −4]]",
       scanNote:
@@ -2689,7 +2688,7 @@
 
     {
       id: 25,
-      topic: "Ánh xạ tuyến tính",
+      topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       answer: "B",
       shortAnswer: "[[−16, 8, 13], [−19, 10, 11], [12, −7, −1]]",
       promptHtml:
