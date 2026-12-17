@@ -513,6 +513,126 @@ Cách vẽ: đi từ trong ngoặc ra ngoài; mỗi phép bù là 1 cổng NOT, 
 <div class="step">F = 1 khi x = 1 (100, 101, 110, 111) hoặc y = 0, z = 1 (001, 101). Hợp lại: 001, 100, 101, 110, 111.</div>
 <div class="ans">F = <span class="b">x</span><span class="b">y</span>z + x<span class="b">y</span><span class="b">z</span> + x<span class="b">y</span>z + xy<span class="b">z</span> + xyz</div></div></details>
 
+<h2>Bài tập bổ sung</h2>
+<p class="small">Mỗi bài có lời giải từng bước. Làm ra giấy trước khi mở.</p>
+
+<h3>Hệ thức truy hồi (thêm)</h3>
+<details><summary>TH5. a<sub>n</sub> = 7a<sub>n−1</sub> − 10a<sub>n−2</sub>, a<sub>0</sub> = 2, a<sub>1</sub> = 1</summary><div class="body">
+<div class="step"><b>B1.</b> r<sup>2</sup> − 7r + 10 = 0 ⇔ (r − 2)(r − 5) = 0 ⇒ r = 2, r = 5.</div>
+<div class="step"><b>B2.</b> a<sub>n</sub> = α·2<sup>n</sup> + β·5<sup>n</sup>.</div>
+<div class="step"><b>B3.</b> α + β = 2; 2α + 5β = 1. Lấy PT2 − 2·PT1: 3β = −3 ⇒ β = −1, α = 3.</div>
+<div class="ans">a<sub>n</sub> = 3·2<sup>n</sup> − 5<sup>n</sup></div></div></details>
+<details><summary>TH6. a<sub>n</sub> = 2a<sub>n−1</sub> − a<sub>n−2</sub>, a<sub>0</sub> = 4, a<sub>1</sub> = 1</summary><div class="body">
+<div class="step"><b>B1.</b> r<sup>2</sup> − 2r + 1 = 0 ⇔ (r − 1)<sup>2</sup> = 0 ⇒ nghiệm kép r<sub>0</sub> = 1.</div>
+<div class="step"><b>B2.</b> a<sub>n</sub> = α<sub>1</sub>·1<sup>n</sup> + α<sub>2</sub>·n·1<sup>n</sup> = α<sub>1</sub> + α<sub>2</sub>n.</div>
+<div class="step"><b>B3.</b> α<sub>1</sub> = 4; α<sub>1</sub> + α<sub>2</sub> = 1 ⇒ α<sub>2</sub> = −3.</div>
+<div class="ans">a<sub>n</sub> = 4 − 3n</div></div></details>
+<details><summary>TH7. a<sub>n</sub> = a<sub>n−1</sub> + 6a<sub>n−2</sub>, a<sub>0</sub> = 3, a<sub>1</sub> = 6 (hệ số phân số)</summary><div class="body">
+<div class="step"><b>B1.</b> r<sup>2</sup> − r − 6 = 0 ⇔ (r − 3)(r + 2) = 0 ⇒ r = 3, r = −2.</div>
+<div class="step"><b>B2.</b> a<sub>n</sub> = α·3<sup>n</sup> + β·(−2)<sup>n</sup>.</div>
+<div class="step"><b>B3.</b> α + β = 3; 3α − 2β = 6. Nhân PT1 với 2 rồi cộng: 5α = 12 ⇒ α = 12/5, β = 3/5.</div>
+<div class="ans">a<sub>n</sub> = (12·3<sup>n</sup> + 3·(−2)<sup>n</sup>) / 5</div>
+<p class="small">Kiểm tra: a<sub>2</sub> = 6 + 18 = 24; công thức: (108 + 12)/5 = 24 ✓</p></div></details>
+<details><summary>TH8. a<sub>n</sub> = 3a<sub>n−1</sub> + 2<sup>n</sup>, a<sub>0</sub> = 1 (F(n) dạng mũ)</summary><div class="body">
+<div class="step"><b>B1.</b> Thuần nhất a<sub>n</sub> = 3a<sub>n−1</sub> ⇒ r = 3 ⇒ α·3<sup>n</sup>.</div>
+<div class="step"><b>B2.</b> F(n) = 2<sup>n</sup>, 2 không phải nghiệm đặc trưng ⇒ thử p<sub>n</sub> = C·2<sup>n</sup>: C·2<sup>n</sup> = 3C·2<sup>n−1</sup> + 2<sup>n</sup>. Chia cho 2<sup>n−1</sup>: 2C = 3C + 2 ⇒ C = −2.</div>
+<div class="step"><b>B3.</b> a<sub>n</sub> = α·3<sup>n</sup> − 2·2<sup>n</sup>; a<sub>0</sub> = α − 2 = 1 ⇒ α = 3.</div>
+<div class="ans">a<sub>n</sub> = 3<sup>n+1</sup> − 2<sup>n+1</sup></div></div></details>
+<details><summary>TH9. a<sub>n</sub> = 2a<sub>n−1</sub> + 3·2<sup>n</sup>, a<sub>0</sub> = 1 (F(n) trùng nghiệm đặc trưng)</summary><div class="body">
+<div class="step"><b>B1.</b> Thuần nhất: r = 2 ⇒ α·2<sup>n</sup>.</div>
+<div class="step"><b>B2.</b> F(n) = 3·2<sup>n</sup>, mà 2 <b>là</b> nghiệm đặc trưng (bội 1) ⇒ phải nhân thêm n: p<sub>n</sub> = C·n·2<sup>n</sup>.</div>
+<div class="step">Thay vào: Cn·2<sup>n</sup> = 2C(n − 1)2<sup>n−1</sup> + 3·2<sup>n</sup> ⇒ Cn = C(n − 1) + 3 ⇒ C = 3.</div>
+<div class="step"><b>B3.</b> a<sub>n</sub> = α·2<sup>n</sup> + 3n·2<sup>n</sup>; a<sub>0</sub> = α = 1.</div>
+<div class="ans">a<sub>n</sub> = (1 + 3n)·2<sup>n</sup></div>
+<p class="small">Bẫy: nếu thử p<sub>n</sub> = C·2<sup>n</sup> sẽ ra 0 = 3, vô lý. Đó là dấu hiệu phải nhân thêm n.</p></div></details>
+<details><summary>TH10. Phân loại: a) a<sub>n</sub> = a<sub>n−1</sub>·a<sub>n−2</sub> b) a<sub>n</sub> = 3a<sub>n−2</sub> c) a<sub>n</sub> = a<sub>n−1</sub> + n d) a<sub>n</sub> = 2<sup>n</sup>·a<sub>n−1</sub></summary><div class="body">
+<div class="step">a) Hai số hạng nhân nhau ⇒ <b>không tuyến tính</b>.</div>
+<div class="step">b) <b>Tuyến tính thuần nhất bậc 2, hệ số hằng</b> (c<sub>1</sub> = 0, c<sub>2</sub> = 3 ≠ 0). Bậc tính theo chỉ số xa nhất là n − 2.</div>
+<div class="step">c) Có số hạng tự do n ⇒ <b>không thuần nhất</b>.</div>
+<div class="step">d) Hệ số 2<sup>n</sup> phụ thuộc n ⇒ <b>không có hệ số hằng</b>.</div></div></details>
+<details><summary>TH11. Lập hệ thức truy hồi cho a<sub>n</sub> = số chuỗi bit độ dài n không có hai số 0 liên tiếp</summary><div class="body">
+<div class="step">Xét bit cuối: nếu là <b>1</b>, phần đứng trước là chuỗi hợp lệ độ dài n − 1 ⇒ a<sub>n−1</sub> cách. Nếu là <b>0</b>, bit trước nó bắt buộc là 1, phần trước đó là chuỗi hợp lệ độ dài n − 2 ⇒ a<sub>n−2</sub> cách.</div>
+<div class="step">Điều kiện đầu: a<sub>1</sub> = 2 (0, 1); a<sub>2</sub> = 3 (01, 10, 11).</div>
+<div class="ans">a<sub>n</sub> = a<sub>n−1</sub> + a<sub>n−2</sub>, a<sub>1</sub> = 2, a<sub>2</sub> = 3 ⇒ 2, 3, 5, 8, 13, …</div></div></details>
+
+<h3>Quan hệ (thêm)</h3>
+<details><summary>QH4. R = {(1,1),(2,2),(3,3),(1,2),(2,3)} trên {1,2,3}: xét 4 tính chất</summary><div class="body">
+<div class="step"><b>Phản xạ:</b> đủ (1,1), (2,2), (3,3) ⇒ có.</div>
+<div class="step"><b>Đối xứng:</b> có (1,2) nhưng không có (2,1) ⇒ không.</div>
+<div class="step"><b>Phản xứng:</b> không có cặp hai chiều nào với a ≠ b ⇒ có.</div>
+<div class="step"><b>Bắc cầu:</b> (1,2), (2,3) nhưng thiếu (1,3) ⇒ không.</div>
+<div class="ans">Phản xạ, phản xứng; không đối xứng, không bắc cầu ⇒ không phải quan hệ thứ tự</div>
+<p class="small">Thêm (1,3) vào thì R thành quan hệ thứ tự bộ phận.</p></div></details>
+<details><summary>QH5. Trên ℤ: aRb ⇔ a·b ≥ 0. R có là quan hệ tương đương?</summary><div class="body">
+<div class="step"><b>Phản xạ:</b> a·a = a<sup>2</sup> ≥ 0 ⇒ có. <b>Đối xứng:</b> ab = ba ⇒ có.</div>
+<div class="step"><b>Bắc cầu:</b> phản ví dụ a = 1, b = 0, c = −1: 1·0 = 0 ≥ 0, 0·(−1) = 0 ≥ 0 nhưng 1·(−1) = −1 &lt; 0 ⇒ không.</div>
+<div class="ans">Không phải quan hệ tương đương (không bắc cầu, vướng số 0)</div></div></details>
+<details><summary>QH6. Trên ℤ: aRb ⇔ a − b chẵn. Chứng minh là quan hệ tương đương, tìm các lớp</summary><div class="body">
+<div class="step"><b>Phản xạ:</b> a − a = 0 chẵn. <b>Đối xứng:</b> a − b chẵn ⇒ b − a = −(a − b) chẵn.</div>
+<div class="step"><b>Bắc cầu:</b> a − b, b − c chẵn ⇒ a − c = (a − b) + (b − c) chẵn.</div>
+<div class="ans">Là quan hệ tương đương; 2 lớp: [0] = số chẵn, [1] = số lẻ</div></div></details>
+<details><summary>QH7. Trên {1, 2, 3, 4, 5, 6}: aRb ⇔ a và b có cùng số dư khi chia cho 3. Tìm các lớp tương đương</summary><div class="body">
+<div class="step">Dư 1: 1, 4. Dư 2: 2, 5. Dư 0: 3, 6.</div>
+<div class="ans">[1] = {1, 4}; [2] = {2, 5}; [3] = {3, 6}</div>
+<p class="small">Các lớp rời nhau và hợp lại bằng cả tập: đó là một phân hoạch.</p></div></details>
+<details><summary>QH8. Cho phân hoạch {1, 2}, {3} của tập {1, 2, 3}. Viết quan hệ tương đương tương ứng</summary><div class="body">
+<div class="step">Mỗi lớp sinh ra mọi cặp giữa các phần tử trong lớp, kể cả (a, a).</div>
+<div class="ans">R = {(1,1), (2,2), (1,2), (2,1), (3,3)}</div></div></details>
+<details><summary>QH9. ({1, 2, 3, 4, 6, 12}, |): vẽ Hasse; tìm cận trên nhỏ nhất của {2, 3} và cận dưới lớn nhất của {4, 6}</summary><div class="body">
+<div class="step">Cạnh Hasse: 1–2, 1–3, 2–4, 2–6, 3–6, 4–12, 6–12.</div>
+<div class="step">Cận trên của {2, 3}: bội chung trong tập là 6, 12 ⇒ nhỏ nhất 6.</div>
+<div class="step">Cận dưới của {4, 6}: ước chung trong tập là 1, 2 ⇒ lớn nhất 2.</div>
+<div class="ans">sup{2, 3} = 6; inf{4, 6} = 2</div></div></details>
+<details><summary>QH10. (P({a, b, c}), ⊆): vẽ Hasse, tìm lớn nhất, nhỏ nhất</summary><div class="body">
+<div class="step">Tầng dưới: ∅. Tầng 2: {a}, {b}, {c}. Tầng 3: {a,b}, {a,c}, {b,c}. Tầng trên: {a,b,c}.</div>
+<div class="step">Nối hai tập ở tầng liền nhau khi tập dưới ⊂ tập trên (ví dụ {a} – {a,b}, {a} – {a,c}). Hình thu được là một hình lập phương.</div>
+<div class="ans">Nhỏ nhất ∅; lớn nhất {a, b, c}</div></div></details>
+<details><summary>QH11. Tập nào là thứ tự toàn phần với quan hệ chia hết: a) {1, 2, 4, 8} b) {1, 2, 3, 6}</summary><div class="body">
+<div class="step">a) 1 | 2 | 4 | 8, mọi cặp đều so sánh được ⇒ <b>toàn phần</b> (một dây chuyền).</div>
+<div class="step">b) 2 và 3 không chia hết cho nhau ⇒ <b>không toàn phần</b>.</div></div></details>
+
+<h3>Đại số Boole (thêm)</h3>
+<details><summary>BL5. Rút gọn bằng luật: a) x + <span class="b">x</span>y &nbsp; b) xy + x<span class="b">y</span> &nbsp; c) (x + y)(x + <span class="b">y</span>)</summary><div class="body">
+<div class="step">a) Phân phối dạng tổng: x + <span class="b">x</span>y = (x + <span class="b">x</span>)(x + y) = 1·(x + y) = <b>x + y</b>.</div>
+<div class="step">b) xy + x<span class="b">y</span> = x(y + <span class="b">y</span>) = x·1 = <b>x</b>.</div>
+<div class="step">c) Phân phối: (x + y)(x + <span class="b">y</span>) = x + y<span class="b">y</span> = x + 0 = <b>x</b>.</div></div></details>
+<details><summary>BL6. Tối tiểu f(x, y, z) = Σ(0, 1, 2, 3, 7) (các bộ 000, 001, 010, 011, 111)</summary><div class="body">
+<div class="step">Cả hàng <span class="b">x</span> (4 ô) bằng 1 ⇒ khối 4 ô ⇒ <span class="b">x</span>.</div>
+<div class="step">Ô 111 gộp với ô 011 phía dưới (cột yz) ⇒ yz.</div>
+<div class="ans">f = <span class="b">x</span> + yz</div></div></details>
+<details><summary>BL7. f(x, y, z, w) = 1 tại 0, 1, 4, 5, 8, 9, 12, 13 (đánh số theo xyzw)</summary><div class="body">
+<div class="step">Đổi sang nhị phân: mọi minterm đều có <b>z = 0</b>, ba biến còn lại nhận đủ mọi giá trị.</div>
+<div class="step">Trên K-map đó là 2 cột <span class="b">z</span><span class="b">w</span> và <span class="b">z</span>w, đủ 4 hàng ⇒ khối 8 ô ⇒ bỏ 3 biến.</div>
+<div class="ans">f = <span class="b">z</span></div></div></details>
+<details><summary>BL8. f(x, y, z, w) = 1 tại 0, 2, 5, 7, 8, 10, 13, 15</summary><div class="body">
+<div class="step">0, 2, 8, 10 (0000, 0010, 1000, 1010): y = 0, w = 0 ⇒ 4 góc K-map ⇒ <span class="b">y</span><span class="b">w</span>.</div>
+<div class="step">5, 7, 13, 15 (0101, 0111, 1101, 1111): y = 1, w = 1 ⇒ khối 4 ô giữa bản đồ ⇒ yw.</div>
+<div class="ans">f = <span class="b">y</span><span class="b">w</span> + yw</div></div></details>
+<details><summary>BL9. f(x, y, z, w) = 1 tại 2, 3, 6, 7, 8, 9, 12, 13</summary><div class="body">
+<div class="step">2, 3, 6, 7 (0010, 0011, 0110, 0111): x = 0, z = 1 ⇒ <span class="b">x</span>z.</div>
+<div class="step">8, 9, 12, 13 (1000, 1001, 1100, 1101): x = 1, z = 0 ⇒ x<span class="b">z</span>.</div>
+<div class="ans">f = <span class="b">x</span>z + x<span class="b">z</span></div></div></details>
+<details><summary>BL10. Có ô d: f(x, y, z) = 1 tại 001, 011, 111; d tại 101</summary><div class="body">
+<div class="step">Coi d (101) = 1 ⇒ cả cột z = 1 (001, 011, 101, 111) đều là 1 ⇒ khối 4 ô.</div>
+<div class="ans">f = z</div>
+<p class="small">Nếu không dùng d thì phải viết <span class="b">x</span>z + yz, dài hơn.</p></div></details>
+<details><summary>BL11. Có ô d: f(x, y, z, w) = 1 tại 1, 3, 7, 11, 15; d tại 0, 2, 5</summary><div class="body">
+<div class="step">3, 7, 11, 15 (0011, 0111, 1011, 1111): z = 1, w = 1 ⇒ khối 4 ô ⇒ zw.</div>
+<div class="step">Còn ô 1 (0001). Gộp với d 0 và d 2 cùng ô 3 thành khối 0, 1, 2, 3 ⇒ <span class="b">x</span><span class="b">y</span>.</div>
+<div class="ans">f = zw + <span class="b">x</span><span class="b">y</span></div>
+<p class="small">Cũng đúng: f = zw + <span class="b">x</span>w (gộp 1, 3, 5, 7, dùng d 5). Hai đáp án đều tối tiểu.</p></div></details>
+<details><summary>BL12. Quine–McCluskey: f(x, y, z) = Σ(0, 2, 4, 5, 6)</summary><div class="body">
+<div class="step"><b>Nhóm:</b> 0 bit 1: 000 · 1 bit 1: 010, 100 · 2 bit 1: 101, 110.</div>
+<div class="step"><b>Gộp lần 1:</b> 000+010 → 0−0; 000+100 → −00; 010+110 → −10; 100+101 → 10−; 100+110 → 1−0.</div>
+<div class="step"><b>Gộp lần 2:</b> 0−0 + 1−0 → −−0; −00 + −10 → −−0 (trùng). 10− không gộp tiếp.</div>
+<div class="step"><b>Nguyên nhân nguyên tố:</b> −−0 = <span class="b">z</span>; 10− = x<span class="b">y</span>.</div>
+<div class="step"><b>Bảng phủ:</b> 101 chỉ do x<span class="b">y</span> phủ; 000, 010, 110 chỉ do <span class="b">z</span> phủ ⇒ chọn cả hai.</div>
+<div class="ans">f = <span class="b">z</span> + x<span class="b">y</span></div></div></details>
+<details><summary>BL13. Thiết kế mạch: đèn báo sáng khi đúng một trong hai công tắc x, y bật (XOR)</summary><div class="body">
+<div class="step">Bảng chân trị: f = 1 tại (0,1) và (1,0).</div>
+<div class="step">SOP: <span class="b">x</span>y + x<span class="b">y</span>. Hai ô chéo nhau trên K-map nên không rút gọn được.</div>
+<div class="ans">f = <span class="b">x</span>y + x<span class="b">y</span>: 2 cổng NOT, 2 cổng AND, 1 cổng OR</div></div></details>
+
 <h3>Checklist trước giờ thi</h3>
 <div class="card check" id="check">
 <label><input type="checkbox"> Lập đúng phương trình đặc trưng, nhớ 3 dạng nghiệm</label>
