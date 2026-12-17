@@ -60,6 +60,7 @@
         q.options.map((o) => stripHtml(o.html)).join(" "),
         q.steps.map((s) => `${s.title} ${stripHtml(s.bodyHtml)}`).join(" "),
         q.casioHtml ? stripHtml(q.casioHtml) : "",
+        q.casio580Html ? stripHtml(q.casio580Html) : "",
         q.tip || ""
       ].join(" ");
       searchableCache.set(`${exam.id}:${q.id}`, normalizeText(text));
@@ -862,6 +863,14 @@
               ? `<div class="solution-casio">
                   <div class="casio-heading">🧮 Cách bấm máy Casio / Giải nhanh</div>
                   <div>${q.casioHtml}</div>
+                </div>`
+              : ""
+          }
+          ${
+            q.casio580Html
+              ? `<div class="solution-casio solution-casio580">
+                  <div class="casio-heading">🔢 Chỉ bấm Casio fx-580VN X</div>
+                  <div>${q.casio580Html}</div>
                 </div>`
               : ""
           }

@@ -113,6 +113,7 @@
       id: 1,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 6: Tính định thức (có tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Thay m (hoặc x) bằng 2 số khác nhau, ví dụ 2 và 3, tính Determinant(MatA) mỗi lần, so với biểu thức ở từng phương án tại cùng giá trị.",
       answer: "D",
       shortAnswer: "Phương trình f(x) = 0 có 3 nghiệm phân biệt {-3, 0, 3}",
       promptHtml:
@@ -170,6 +171,7 @@
       id: 2,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 7: Điều kiện để ma trận khả nghịch",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Thay x (hoặc m) bằng vài giá trị thử, tính Determinant(MatB). det ≠ 0 với mọi giá trị thử ⇒ khả nghịch. Gặp det = 0 ở giá trị nào thì loại phương án chứa giá trị đó.",
       answer: "B",
       shortAnswer: "∀x ∈ ℝ vì det(B) = x² + 1 > 0",
       promptHtml:
@@ -215,6 +217,7 @@
       id: 3,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 1–2: Phép nhân ma trận / lũy thừa",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập A vào MatA. Ra màn hình tính: OPTN → MatA, bấm x² (hoặc MatA×MatB) → =. Đọc phần tử cần tìm trên kết quả.",
       answer: "B",
       shortAnswer: "AB xác định (cỡ 5×2), BA không xác định",
       promptHtml:
@@ -261,6 +264,7 @@
       id: 4,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 4: Tính hạng ma trận (có tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Thử từng phương án: thay giá trị m vào, nhập MatA, OPTN → Ref/Rref(MatA) → đếm dòng khác 0. Giá trị m nào cho đúng hạng cần tìm thì chọn.",
       answer: "B",
       shortAnswer: "m = 6 ∨ m = 3",
       promptHtml:
@@ -326,6 +330,7 @@
       id: 5,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 8: Tính chất của định thức",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Lấy ma trận cụ thể thỏa giả thiết (ví dụ A chéo với det cho trước), nhập MatA, MatB và tính trực tiếp Determinant của biểu thức đề hỏi.",
       answer: "A",
       shortAnswer: "det(A) = 0 hoặc 9",
       promptHtml:
@@ -359,6 +364,7 @@
       id: 6,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 5: Tính định thức (không tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập ma trận vào MatA → OPTN → Determinant → MatA → =.",
       answer: "B",
       shortAnswer: "Δ = −10",
       promptHtml:
@@ -429,6 +435,7 @@
       id: 7,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 3: Tính hạng ma trận (không tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập A vào MatA. OPTN → Ref/Rref → MatA → = (nếu OPTN có mục này). Đếm số dòng khác 0 = hạng. Nếu A vuông: OPTN → Determinant(MatA) ≠ 0 ⇒ hạng đủ.",
       answer: "D",
       shortAnswer: "r(A) = 2",
       promptHtml:
@@ -471,6 +478,7 @@
       id: 8,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 13: Tìm hạng của hệ vector",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập các vector làm dòng của MatA → OPTN → Ref/Rref(MatA) → đếm dòng khác 0 = hạng hệ vector.",
       answer: "A",
       shortAnswer: "r = 2",
       promptHtml:
@@ -524,6 +532,7 @@
       id: 9,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 14: Điều kiện tham số để hệ vector độc lập tuyến tính",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Xếp 3 vector thành cột MatA (để m dạng số: thử từng giá trị m ở phương án). Determinant(MatA) = 0 ⇒ phụ thuộc. Giá trị m làm det = 0 là giá trị bị loại.",
       answer: "D",
       shortAnswer: "m ≠ −1 ∧ m ≠ 6",
       promptHtml:
@@ -562,6 +571,7 @@
       id: 10,
       topic: "Chương 2: Hệ phương trình tuyến tính",
       matrixItem: "Câu 10: Giải hệ phương trình",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Hệ đủ 3 phương trình 3 ẩn: MENU → Equation/Func → Hệ phương trình → 3 ẩn → nhập hệ số. Hệ ít phương trình hơn ẩn: bỏ qua bước này, chỉ thế phương án. Máy báo Infinite Solutions (vô số nghiệm) hoặc No Solution. Với vô số nghiệm: cho α = 1 vào từng phương án, thế bộ (x;y;z) vào hệ bằng CALC.",
       answer: "B",
       shortAnswer: "x = 1 + 3α, y = α, z = 0; α ∈ ℝ",
       promptHtml:
@@ -605,6 +615,7 @@
       id: 11,
       topic: "Chương 2: Hệ phương trình tuyến tính",
       matrixItem: "Câu 12: Hệ phương trình có tham số (3 ẩn)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MENU → Equation/Func → Hệ phương trình → 3 ẩn. Thay lần lượt các giá trị m ở phương án: máy báo No Solution ⇒ vô nghiệm, Infinite Solutions ⇒ vô số nghiệm.",
       answer: "B",
       shortAnswer: "m = −1 ∨ m = 2",
       promptHtml:
@@ -657,6 +668,7 @@
       id: 12,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 18: Cho ma trận chuyển cơ sở, tìm tọa độ",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = P, MatB = tọa độ đã biết (cột). Biết [x]_V tìm [x]_U: MatA × MatB. Biết [x]_U tìm [x]_V: MatA⁻¹ × MatB.",
       answer: "B",
       shortAnswer: "[x]_U = (1 −1 −1)ᵀ",
       promptHtml:
@@ -706,6 +718,7 @@
       id: 13,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 19: Cơ sở của không gian sinh bởi hệ vector",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập các vector làm cột MatA → Ref/Rref(MatA) ⇒ hạng r. Kiểm tra phương án: nhập riêng các vector của phương án, Ref/Rref phải có đủ số dòng khác 0 = số vector = r.",
       answer: "A",
       shortAnswer: "{u₁, u₃}",
       promptHtml:
@@ -741,6 +754,7 @@
       id: 14,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 15: Tọa độ vector theo cơ sở (không tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập cơ sở U (vector xếp cột) vào MatA, x (cột) vào MatB. Tính MatA⁻¹ × MatB → = ⇒ [x]_U.",
       answer: "C",
       shortAnswer: "[x]_U = (−3 −13 11)ᵀ",
       promptHtml:
@@ -784,6 +798,7 @@
       id: 15,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 17: Ma trận chuyển cơ sở U → V",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = cơ sở nguồn (xếp cột), MatB = cơ sở đích (xếp cột). Tính MatA⁻¹ × MatB → = ⇒ P. (Nếu nguồn là E₃ thì P = MatB.)",
       answer: "C",
       shortAnswer: "[[4, 0, −1], [−1, 4, 4], [−1, −1, −2]]",
       promptHtml:
@@ -886,6 +901,7 @@
       id: 16,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 20: Số chiều và cơ sở của không gian nghiệm",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập ma trận hệ số vào MatA → Ref/Rref(MatA). r = số dòng khác 0, số chiều = số ẩn − r. Đọc Rref để viết ẩn chính theo ẩn tự do; kiểm tra phương án bằng MatA × (vector cột) = 0.",
       answer: "B",
       shortAnswer: "2 chiều, cơ sở {u=(−2;−2;1;0), v=(0;2;0;1)}",
       promptHtml:
@@ -944,6 +960,7 @@
       id: 17,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 16: Tọa độ vector theo cơ sở (có tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Cho m = 1 (rồi m = 2) để kiểm tra: MatA = cơ sở xếp cột, MatB = u. MatA⁻¹×MatB, so với phương án tại cùng m.",
       answer: "B",
       shortAnswer: "x₁ = −m, x₂ = −m, x₃ = m",
       promptHtml:
@@ -990,6 +1007,7 @@
       id: 18,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 25: Tìm đa thức đặc trưng",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Tính tr(A) (cộng đường chéo) và OPTN → Determinant(MatA). Với 3×3: P(λ) = −λ³ + tr·λ² − S₂·λ + det. Hoặc nhanh: thay λ = 0 thì P(0) phải bằng det A; loại phương án sai.",
       answer: "D",
       shortAnswer: "P_A(λ) = −(λ − 2)(λ − 5)(λ − 1)",
       promptHtml:
@@ -1035,6 +1053,7 @@
       id: 19,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 27: Cơ sở không gian con riêng (vector riêng)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = A, MatB = vector ở phương án (cột). Tính MatA × MatB: kết quả = λ × MatB thì đúng là vector riêng ứng với λ.",
       answer: "B",
       shortAnswer: "x = (0; 0; 1)",
       promptHtml:
@@ -1083,6 +1102,7 @@
       id: 20,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 21: Cho f và cặp cơ sở, tìm [f]",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = ma trận chính tắc của f (hệ số từng thành phần là một dòng), MatB = U (xếp cột). Tính MatB⁻¹ × MatA × MatB → = ⇒ [f]_U.",
       answer: "A",
       shortAnswer: "[[−7, −4, 0], [−9, −6, −1], [6, 5, 2]]",
       promptHtml:
@@ -1182,6 +1202,7 @@
       id: 21,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 24: Tìm f(u) khi biết [f] và u",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = [f]_B, MatB = [u]_B (cột), MatC = B (xếp cột). Tính MatC × MatA × MatB ⇒ f(u). Có tham số m: thay m = 2 rồi so phương án.",
       answer: "B",
       shortAnswer: "f(u) = (m − 1; m)",
       promptHtml:
@@ -1227,6 +1248,7 @@
       id: 22,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 28: Chéo hóa ma trận vuông",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = P, MatB = D. Tính MatA × MatB × MatA⁻¹ → = ⇒ A.",
       answer: "D",
       shortAnswer: "A = [[−3, 0, 0], [0, 9, 6], [0, −4, −1]]",
       promptHtml:
@@ -1334,6 +1356,7 @@
       id: 23,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 23: Cho f(xᵢ) = yᵢ, tìm f",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = X (các vector x_i xếp cột), MatB = Y (các f(x_i) xếp cột). Tính MatB × MatA⁻¹ → = ⇒ ma trận của f trong E.",
       answer: "B",
       shortAnswer: "[[0, −11, −5], [2, 8, 3], [−3, −11, −4]]",
       scanNote:
@@ -1454,6 +1477,7 @@
       id: 1,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 1–2: Phép nhân ma trận / lũy thừa",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập A vào MatA. Ra màn hình tính: OPTN → MatA, bấm x² (hoặc MatA×MatB) → =. Đọc phần tử cần tìm trên kết quả.",
       answer: "D",
       shortAnswer: "20100 (= 1 + 2 + … + 200)",
       promptHtml:
@@ -1494,6 +1518,7 @@
       id: 2,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 6: Tính định thức (có tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Thay m (hoặc x) bằng 2 số khác nhau, ví dụ 2 và 3, tính Determinant(MatA) mỗi lần, so với biểu thức ở từng phương án tại cùng giá trị.",
       answer: "A",
       shortAnswer: "Δ = 2m²",
       promptHtml:
@@ -1551,6 +1576,7 @@
       id: 3,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 3: Tính hạng ma trận (không tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập A vào MatA. OPTN → Ref/Rref → MatA → = (nếu OPTN có mục này). Đếm số dòng khác 0 = hạng. Nếu A vuông: OPTN → Determinant(MatA) ≠ 0 ⇒ hạng đủ.",
       answer: "A",
       shortAnswer: "r(A) = 4 (vì det(A) = −450 ≠ 0)",
       promptHtml:
@@ -1614,6 +1640,7 @@
       id: 4,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 8: Tính chất của định thức",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Lấy ma trận cụ thể thỏa giả thiết (ví dụ A chéo với det cho trước), nhập MatA, MatB và tính trực tiếp Determinant của biểu thức đề hỏi.",
       answer: "B",
       shortAnswer: "1/12",
       promptHtml:
@@ -1652,6 +1679,7 @@
       id: 5,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 7: Điều kiện để ma trận khả nghịch",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Thay x (hoặc m) bằng vài giá trị thử, tính Determinant(MatB). det ≠ 0 với mọi giá trị thử ⇒ khả nghịch. Gặp det = 0 ở giá trị nào thì loại phương án chứa giá trị đó.",
       answer: "D",
       shortAnswer: "∀x ∈ ℝ",
       promptHtml:
@@ -1698,6 +1726,7 @@
       id: 6,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 5: Tính định thức (không tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập ma trận vào MatA → OPTN → Determinant → MatA → =.",
       answer: "D",
       shortAnswer: "Δ = −50",
       promptHtml:
@@ -1749,6 +1778,7 @@
       id: 7,
       topic: "Chương 1: Ma trận, định thức, hạng",
       matrixItem: "Câu 4: Tính hạng ma trận (có tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Thử từng phương án: thay giá trị m vào, nhập MatA, OPTN → Ref/Rref(MatA) → đếm dòng khác 0. Giá trị m nào cho đúng hạng cần tìm thì chọn.",
       answer: "D",
       shortAnswer: "m = 0",
       promptHtml:
@@ -1800,6 +1830,7 @@
       id: 8,
       topic: "Chương 2: Hệ phương trình tuyến tính",
       matrixItem: "Câu 12: Hệ phương trình có tham số (3 ẩn)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MENU → Equation/Func → Hệ phương trình → 3 ẩn. Thay lần lượt các giá trị m ở phương án: máy báo No Solution ⇒ vô nghiệm, Infinite Solutions ⇒ vô số nghiệm.",
       answer: "C",
       shortAnswer: "m ≠ 1",
       promptHtml:
@@ -1845,6 +1876,7 @@
       id: 9,
       topic: "Chương 2: Hệ phương trình tuyến tính",
       matrixItem: "Câu 10: Giải hệ phương trình",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Hệ đủ 3 phương trình 3 ẩn: MENU → Equation/Func → Hệ phương trình → 3 ẩn → nhập hệ số. Hệ ít phương trình hơn ẩn: bỏ qua bước này, chỉ thế phương án. Máy báo Infinite Solutions (vô số nghiệm) hoặc No Solution. Với vô số nghiệm: cho α = 1 vào từng phương án, thế bộ (x;y;z) vào hệ bằng CALC.",
       answer: "D",
       shortAnswer: "x = −2, y = 1 + α, z = α; α ∈ ℝ",
       promptHtml:
@@ -1897,6 +1929,7 @@
       id: 10,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 20: Số chiều và cơ sở của không gian nghiệm",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập ma trận hệ số vào MatA → Ref/Rref(MatA). r = số dòng khác 0, số chiều = số ẩn − r. Đọc Rref để viết ẩn chính theo ẩn tự do; kiểm tra phương án bằng MatA × (vector cột) = 0.",
       answer: "B",
       shortAnswer: "Số chiều bằng 0",
       promptHtml:
@@ -1954,6 +1987,7 @@
       id: 11,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 17: Ma trận chuyển cơ sở U → V",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = cơ sở nguồn (xếp cột), MatB = cơ sở đích (xếp cột). Tính MatA⁻¹ × MatB → = ⇒ P. (Nếu nguồn là E₃ thì P = MatB.)",
       answer: "A",
       shortAnswer: "[[−8, 2, 1], [0, 1, −7], [1, 0, −2]]",
       promptHtml:
@@ -2021,6 +2055,7 @@
       id: 12,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 14: Điều kiện tham số để hệ vector độc lập tuyến tính",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Xếp 3 vector thành cột MatA (để m dạng số: thử từng giá trị m ở phương án). Determinant(MatA) = 0 ⇒ phụ thuộc. Giá trị m làm det = 0 là giá trị bị loại.",
       answer: "A",
       shortAnswer: "m ≠ −2 ∧ m ≠ 1",
       promptHtml:
@@ -2066,6 +2101,7 @@
       id: 13,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 18: Cho ma trận chuyển cơ sở, tìm tọa độ",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = P, MatB = tọa độ đã biết (cột). Biết [x]_V tìm [x]_U: MatA × MatB. Biết [x]_U tìm [x]_V: MatA⁻¹ × MatB.",
       answer: "B",
       shortAnswer: "[x]_V = (−10 6 2)ᵀ",
       promptHtml:
@@ -2111,6 +2147,7 @@
       id: 14,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 19: Cơ sở của không gian sinh bởi hệ vector",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập các vector làm cột MatA → Ref/Rref(MatA) ⇒ hạng r. Kiểm tra phương án: nhập riêng các vector của phương án, Ref/Rref phải có đủ số dòng khác 0 = số vector = r.",
       answer: "A",
       shortAnswer: "{u₁, u₂, u₃}",
       promptHtml:
@@ -2146,6 +2183,7 @@
       id: 15,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 13: Tìm hạng của hệ vector",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập các vector làm dòng của MatA → OPTN → Ref/Rref(MatA) → đếm dòng khác 0 = hạng hệ vector.",
       answer: "A",
       shortAnswer: "Không có giá trị m (vì luôn có r = 3)",
       promptHtml:
@@ -2200,6 +2238,7 @@
       id: 16,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 16: Tọa độ vector theo cơ sở (có tham số)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Cho m = 1 (rồi m = 2) để kiểm tra: MatA = cơ sở xếp cột, MatB = u. MatA⁻¹×MatB, so với phương án tại cùng m.",
       answer: "A",
       shortAnswer: "x₁ = −3, x₂ = m − 1, x₃ = 2",
       promptHtml:
@@ -2246,6 +2285,7 @@
       id: 17,
       topic: "Chương 3: Không gian vector",
       matrixItem: "Câu 13: Tìm hạng của hệ vector",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Nhập các vector làm dòng của MatA → OPTN → Ref/Rref(MatA) → đếm dòng khác 0 = hạng hệ vector.",
       answer: "C",
       shortAnswer: "r = 2",
       promptHtml:
@@ -2305,6 +2345,7 @@
       id: 18,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 28: Chéo hóa ma trận vuông",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = P, MatB = D. Tính MatA × MatB × MatA⁻¹ → = ⇒ A.",
       answer: "A",
       shortAnswer: "A = [[8, 4, 0], [−6, −2, 0], [6, −1, −3]]",
       promptHtml:
@@ -2397,6 +2438,7 @@
       id: 19,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 25: Tìm đa thức đặc trưng",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Tính tr(A) (cộng đường chéo) và OPTN → Determinant(MatA). Với 3×3: P(λ) = −λ³ + tr·λ² − S₂·λ + det. Hoặc nhanh: thay λ = 0 thì P(0) phải bằng det A; loại phương án sai.",
       answer: "B",
       shortAnswer: "P_A(λ) = λ(λ² + 1)(λ − 2)",
       promptHtml:
@@ -2448,6 +2490,7 @@
       id: 20,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 22: Cho [f], tìm biểu thức của f",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = [f]_U, MatB = U (xếp cột). Tính MatB × MatA × MatB⁻¹ ⇒ ma trận chính tắc; mỗi dòng là hệ số một thành phần của f.",
       answer: "A",
       shortAnswer: "f(x; y) = (x; y)",
       promptHtml:
@@ -2494,6 +2537,7 @@
       id: 21,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 26: Tìm trị riêng",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> Lập P(λ) như câu 25, rồi MENU → Equation/Func → Đa thức (Polynomial) bậc 3 → nhập hệ số ⇒ các trị riêng.",
       answer: "B",
       shortAnswer: "|λ₁| + |λ₃| = |−2| + |1| = 3",
       promptHtml:
@@ -2541,6 +2585,7 @@
       id: 22,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 27: Cơ sở không gian con riêng (vector riêng)",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = A, MatB = vector ở phương án (cột). Tính MatA × MatB: kết quả = λ × MatB thì đúng là vector riêng ứng với λ.",
       answer: "D",
       shortAnswer: "x = (0; 2; −1)",
       promptHtml:
@@ -2589,6 +2634,7 @@
       id: 23,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 24: Tìm f(u) khi biết [f] và u",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = [f]_B, MatB = [u]_B (cột), MatC = B (xếp cột). Tính MatC × MatA × MatB ⇒ f(u). Có tham số m: thay m = 2 rồi so phương án.",
       answer: "D",
       shortAnswer: "f(u) = (3; −2)",
       promptHtml:
@@ -2643,6 +2689,7 @@
       id: 24,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 23: Cho f(xᵢ) = yᵢ, tìm f",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = X (các vector x_i xếp cột), MatB = Y (các f(x_i) xếp cột). Tính MatB × MatA⁻¹ → = ⇒ ma trận của f trong E.",
       answer: "D",
       shortAnswer: "[[0, −11, −5], [2, 8, 3], [−3, −11, −4]]",
       scanNote:
@@ -2737,6 +2784,7 @@
       id: 25,
       topic: "Chương 4: Ánh xạ tuyến tính, trị riêng, chéo hóa",
       matrixItem: "Câu 21: Cho f và cặp cơ sở, tìm [f]",
+      casio580Html: "<b>Nhập:</b> MENU 4 → chọn MatA → chọn số dòng, số cột → gõ từng phần tử, = sau mỗi số → AC.<br/><b>Bấm:</b> MatA = ma trận chính tắc của f (hệ số từng thành phần là một dòng), MatB = U (xếp cột). Tính MatB⁻¹ × MatA × MatB → = ⇒ [f]_U.",
       answer: "B",
       shortAnswer: "[[−16, 8, 13], [−19, 10, 11], [12, −7, −1]]",
       promptHtml:
