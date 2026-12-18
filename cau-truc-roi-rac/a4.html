@@ -58,16 +58,22 @@ th{background:#eee}
 <b>VD2</b> a<sub>n</sub>=6a<sub>n−1</sub>−9a<sub>n−2</sub>, a<sub>0</sub>=1, a<sub>1</sub>=3: (r−3)²=0; α<sub>1</sub>=1, 3(α<sub>1</sub>+α<sub>2</sub>)=3 → α<sub>2</sub>=0 ⇒ <b>a<sub>n</sub>=3<sup>n</sup></b><br>
 <b>VD3</b> bậc 3: a<sub>n</sub>=6a<sub>n−1</sub>−11a<sub>n−2</sub>+6a<sub>n−3</sub> → r³−6r²+11r−6=(r−1)(r−2)(r−3)</div>
 
-<h3>Không thuần nhất: a<sub>n</sub> = (thuần nhất) + F(n)</h3>
-<p><b>a<sub>n</sub> = nghiệm thuần nhất + nghiệm riêng p<sub>n</sub></b>, sau đó mới thay điều kiện đầu.</p>
-<table><tr><th>F(n)</th><th>Thử p<sub>n</sub></th></tr>
-<tr><td>hằng số</td><td>C</td></tr>
-<tr><td>đa thức bậc d (vd 2n)</td><td>đa thức bậc d (cn + d)</td></tr>
-<tr><td>s<sup>n</sup>, s không là nghiệm ĐT</td><td>C·s<sup>n</sup></td></tr>
-<tr><td>s<sup>n</sup>, s là nghiệm bội m</td><td>C·<b>n<sup>m</sup></b>·s<sup>n</sup></td></tr></table>
-<div class="box ex"><b>VD</b> a<sub>n</sub>=3a<sub>n−1</sub>+2n: p=cn+d → cn+d=(3c+2)n+(3d−3c) → c=−1, d=−3/2 ⇒ a<sub>n</sub>=α3<sup>n</sup>−n−3/2<br>
-<b>VD</b> a<sub>n</sub>=2a<sub>n−1</sub>+1, a<sub>0</sub>=0: p=−1 ⇒ <b>2<sup>n</sup>−1</b> · a<sub>n</sub>=3a<sub>n−1</sub>+2<sup>n</sup>, a<sub>0</sub>=1 ⇒ <b>3<sup>n+1</sup>−2<sup>n+1</sup></b><br>
-<b>VD</b> a<sub>n</sub>=2a<sub>n−1</sub>+3·2<sup>n</sup> (2 trùng nghiệm): p=Cn2<sup>n</sup>, C=3 ⇒ (α+3n)2<sup>n</sup></div>
+<h3>Không thuần nhất: a<sub>n</sub> = c<sub>1</sub>a<sub>n−1</sub> + … + c<sub>k</sub>a<sub>n−k</sub> + F(n)</h3>
+<p><b>ĐL5:</b> <b>a<sub>n</sub> = a<sub>n</sub><sup>(h)</sup> + a<sub>n</sub><sup>(p)</sup></b> với (h): nghiệm của hệ thuần nhất (bỏ F(n)); (p): một nghiệm riêng.. <b>Cộng xong mới thay ĐK đầu.</b></p>
+<p><b>ĐL6:</b> F(n) = (b<sub>t</sub>n<sup>t</sup>+…+b<sub>0</sub>)·s<sup>n</sup> ⇒ a<sub>n</sub><sup>(p)</sup> = <b>n<sup>m</sup></b>(p<sub>t</sub>n<sup>t</sup>+…+p<sub>0</sub>)·s<sup>n</sup>, m = bội của s trong PT đặc trưng (s không là nghiệm ⇒ m = 0). F(n) chỉ là đa thức ⇒ <b>s = 1</b>.</p>
+<table><tr><th>F(n)</th><th>s</th><th>Thử p<sub>n</sub> (s không trùng)</th><th>s trùng bội m</th></tr>
+<tr><td>hằng b</td><td>1</td><td>C</td><td>C·n<sup>m</sup></td></tr>
+<tr><td>bn + c</td><td>1</td><td>An + B</td><td>n<sup>m</sup>(An + B)</td></tr>
+<tr><td>bn² + …</td><td>1</td><td>An² + Bn + C</td><td>n<sup>m</sup>(An² + Bn + C)</td></tr>
+<tr><td>b·s<sup>n</sup></td><td>s</td><td>C·s<sup>n</sup></td><td>C·n<sup>m</sup>·s<sup>n</sup></td></tr>
+<tr><td>(bn + c)s<sup>n</sup></td><td>s</td><td>(An + B)s<sup>n</sup></td><td>n<sup>m</sup>(An + B)s<sup>n</sup></td></tr></table>
+<p>F = tổng 2 loại (vd 2<sup>n</sup> + n + 3) ⇒ tìm p cho từng loại rồi cộng. Thay C·s<sup>n</sup>: chia cho s<sup>n−k</sup> cho mất mũ.</p>
+<div class="box ex"><b>VD</b> a<sub>n</sub>=3a<sub>n−1</sub>+2n, a<sub>1</sub>=3: p=cn+d → c=−1, d=−3/2 ⇒ <b>(11/6)3<sup>n</sup>−n−3/2</b><br>
+<b>VD</b> a<sub>n</sub>=5a<sub>n−1</sub>−6a<sub>n−2</sub>+7<sup>n</sup>: 49C=35C−6C+49 → C=49/20 ⇒ α<sub>1</sub>3<sup>n</sup>+α<sub>2</sub>2<sup>n</sup>+(49/20)7<sup>n</sup><br>
+<b>VD</b> a<sub>n</sub>=a<sub>n−1</sub>+n (s=1 trùng r=1): p=n(An+B) → <b>n(n+1)/2</b> · a<sub>n</sub>=a<sub>n−1</sub>+n² ⇒ n(n+1)(2n+1)/6<br>
+<b>VD</b> a<sub>n</sub>=2a<sub>n−1</sub>+3·2<sup>n</sup> (2 trùng): p=Cn2<sup>n</sup>, C=3 ⇒ (α+3n)2<sup>n</sup> · a<sub>n</sub>=2a<sub>n−1</sub>+1, a<sub>0</sub>=0 ⇒ 2<sup>n</sup>−1<br>
+<b>VD</b> a<sub>n</sub>=2a<sub>n−1</sub>+2n²: p=−2n²−8n−12 · a<sub>n</sub>=2a<sub>n−1</sub>+n+5: p=−n−7 · a<sub>n</sub>=2a<sub>n−1</sub>+3<sup>n</sup>: p=3<sup>n+1</sup><br>
+<b>Dạng</b> (r−3)²: F=3<sup>n</sup> → p<sub>0</sub>n²3<sup>n</sup>; F=n3<sup>n</sup> → n²(p<sub>1</sub>n+p<sub>0</sub>)3<sup>n</sup>; F=n²2<sup>n</sup> → (p<sub>2</sub>n²+p<sub>1</sub>n+p<sub>0</sub>)2<sup>n</sup></div>
 <p><b>Lập hệ thức</b> (chuỗi bit không có "00"): xét bit cuối: 1 → a<sub>n−1</sub>; 0 (trước là 1) → a<sub>n−2</sub> ⇒ a<sub>n</sub>=a<sub>n−1</sub>+a<sub>n−2</sub>, a<sub>1</sub>=2, a<sub>2</sub>=3.</p>
 <div class="box warn">⚠ Sai dấu PT đặc trưng · nghiệm kép quên nhân n · F(n) trùng nghiệm ĐT mà không nhân n (ra vô lý 0 = 3) · thay ĐK đầu trước khi cộng nghiệm riêng.</div>
 
