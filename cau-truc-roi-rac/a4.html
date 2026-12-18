@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CTRR — Tờ A4 mang vào phòng thi</title>
+<style>
+@page{size:A4;margin:8mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#111;background:#ddd;font-size:9.6pt;line-height:1.32}
+.page{width:210mm;min-height:297mm;margin:10px auto;background:#fff;padding:8mm;box-shadow:0 2px 10px rgba(0,0,0,.2);page-break-after:always}
+.page:last-child{page-break-after:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.cols>.col+.col{border-left:1px solid #bbb;padding-left:5mm}
+h1{font-size:12pt;margin:0 0 3mm;text-align:center;letter-spacing:.02em}
+h2{font-size:10.5pt;margin:2mm 0 1mm;padding:.6mm 2mm;background:#1e3a5f;color:#fff;border-radius:2px;break-after:avoid}
+h3{font-size:9.8pt;margin:1.8mm 0 .6mm;color:#b4410c;break-after:avoid}
+p,ul,ol{margin:.6mm 0}
+ul,ol{padding-left:4.5mm}
+li{margin:.2mm 0}
+.b{text-decoration:overline}
+.box{border:1px solid #999;border-radius:2px;padding:1mm 1.6mm;margin:1mm 0;break-inside:avoid}
+.ex{background:#f4f4f4}
+.warn{border-color:#b4410c}
+table{border-collapse:collapse;width:100%;margin:1mm 0;font-size:9pt;break-inside:avoid}
+td,th{border:1px solid #999;padding:.4mm 1mm;text-align:center}
+th{background:#eee}
+.k td{width:9mm}
+.k td.o{font-weight:700}
+.f{font-family:"Cambria Math",Georgia,serif}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:210mm;margin:10px auto 0;font-family:system-ui;padding:0 4px}
+.top button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #888;background:#fff;cursor:pointer}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;padding:0;width:auto;min-height:0;height:281mm;overflow:hidden}.top{display:none}}
+@media screen and (max-width:820px){.page{width:auto;min-height:auto;margin:8px}.cols{grid-template-columns:1fr}.cols>.col+.col{border-left:0;padding-left:0}body{font-size:11pt}}
+</style>
+</head>
+<body>
+<div class="top"><a href="./">← Về trang ôn</a><button onclick="print()">🖨 In / Lưu PDF</button></div>
+
+<!-- ===================== MẶT 1 ===================== -->
+<div class="page">
+<h1>CẤU TRÚC RỜI RẠC — TỜ TÓM TẮT (mặt 1)</h1>
+<div class="cols"><div class="col">
+
+<h2>2.5 HỆ THỨC TRUY HỒI</h2>
+<p><b>Tuyến tính thuần nhất bậc k, hệ số hằng:</b> a<sub>n</sub> = c<sub>1</sub>a<sub>n−1</sub> + … + c<sub>k</sub>a<sub>n−k</sub>, c<sub>k</sub> ≠ 0. Cần đủ 3: a bậc 1 · không có F(n) · c<sub>i</sub> là hằng.</p>
+<p>VD: a<sub>n</sub>=a<sub>n−1</sub>+a<sub>n−2</sub><sup>2</sup> ✗ tuyến tính · b<sub>n</sub>=2b<sub>n−1</sub>+1 ✗ thuần nhất · c<sub>n</sub>=n·c<sub>n−3</sub> ✗ hệ số hằng · a<sub>n</sub>=3a<sub>n−2</sub> ✓ bậc 2.</p>
+
+<h3>Cách giải (3 bước)</h3>
+<ol>
+<li>PT đặc trưng: a<sub>n−i</sub> → r<sup>k−i</sup>. Bậc 2: <b>r² − c<sub>1</sub>r − c<sub>2</sub> = 0</b> (chuyển vế, đổi dấu).</li>
+<li>Nghiệm tổng quát:
+<ul><li>2 nghiệm phân biệt: a<sub>n</sub> = α<sub>1</sub>r<sub>1</sub><sup>n</sup> + α<sub>2</sub>r<sub>2</sub><sup>n</sup></li>
+<li>Nghiệm kép r<sub>0</sub>: a<sub>n</sub> = (α<sub>1</sub> + α<sub>2</sub><b>n</b>)r<sub>0</sub><sup>n</sup></li>
+<li>Bậc k, k nghiệm phân biệt: Σ α<sub>i</sub>r<sub>i</sub><sup>n</sup></li></ul></li>
+<li>Thay n = 0, 1, (2) → giải hệ tìm α (r<sup>0</sup> = 1).</li>
+</ol>
+<div class="box ex"><b>VD1</b> a<sub>n</sub>=a<sub>n−1</sub>+2a<sub>n−2</sub>, a<sub>0</sub>=2, a<sub>1</sub>=7: r²−r−2=0 → r=2, −1; α<sub>1</sub>+α<sub>2</sub>=2, 2α<sub>1</sub>−α<sub>2</sub>=7 → α<sub>1</sub>=3, α<sub>2</sub>=−1 ⇒ <b>a<sub>n</sub>=3·2<sup>n</sup>−(−1)<sup>n</sup></b><br>
+<b>VD2</b> a<sub>n</sub>=6a<sub>n−1</sub>−9a<sub>n−2</sub>, a<sub>0</sub>=1, a<sub>1</sub>=3: (r−3)²=0; α<sub>1</sub>=1, 3(α<sub>1</sub>+α<sub>2</sub>)=3 → α<sub>2</sub>=0 ⇒ <b>a<sub>n</sub>=3<sup>n</sup></b><br>
+<b>VD3</b> bậc 3: a<sub>n</sub>=6a<sub>n−1</sub>−11a<sub>n−2</sub>+6a<sub>n−3</sub> → r³−6r²+11r−6=(r−1)(r−2)(r−3)</div>
+
+<h3>Không thuần nhất: a<sub>n</sub> = (thuần nhất) + F(n)</h3>
+<p><b>a<sub>n</sub> = nghiệm thuần nhất + nghiệm riêng p<sub>n</sub></b>, sau đó mới thay điều kiện đầu.</p>
+<table><tr><th>F(n)</th><th>Thử p<sub>n</sub></th></tr>
+<tr><td>hằng số</td><td>C</td></tr>
+<tr><td>đa thức bậc d (vd 2n)</td><td>đa thức bậc d (cn + d)</td></tr>
+<tr><td>s<sup>n</sup>, s không là nghiệm ĐT</td><td>C·s<sup>n</sup></td></tr>
+<tr><td>s<sup>n</sup>, s là nghiệm bội m</td><td>C·<b>n<sup>m</sup></b>·s<sup>n</sup></td></tr></table>
+<div class="box ex"><b>VD</b> a<sub>n</sub>=3a<sub>n−1</sub>+2n: p=cn+d → cn+d=(3c+2)n+(3d−3c) → c=−1, d=−3/2 ⇒ a<sub>n</sub>=α3<sup>n</sup>−n−3/2<br>
+<b>VD</b> a<sub>n</sub>=2a<sub>n−1</sub>+1, a<sub>0</sub>=0: p=−1 ⇒ <b>2<sup>n</sup>−1</b> · a<sub>n</sub>=3a<sub>n−1</sub>+2<sup>n</sup>, a<sub>0</sub>=1 ⇒ <b>3<sup>n+1</sup>−2<sup>n+1</sup></b><br>
+<b>VD</b> a<sub>n</sub>=2a<sub>n−1</sub>+3·2<sup>n</sup> (2 trùng nghiệm): p=Cn2<sup>n</sup>, C=3 ⇒ (α+3n)2<sup>n</sup></div>
+<p><b>Lập hệ thức</b> (chuỗi bit không có "00"): xét bit cuối: 1 → a<sub>n−1</sub>; 0 (trước là 1) → a<sub>n−2</sub> ⇒ a<sub>n</sub>=a<sub>n−1</sub>+a<sub>n−2</sub>, a<sub>1</sub>=2, a<sub>2</sub>=3.</p>
+<div class="box warn">⚠ Sai dấu PT đặc trưng · nghiệm kép quên nhân n · F(n) trùng nghiệm ĐT mà không nhân n (ra vô lý 0 = 3) · thay ĐK đầu trước khi cộng nghiệm riêng.</div>
+
+</div><div class="col"><h2>3. QUAN HỆ</h2>
+<p>Quan hệ R trên A = tập con của A×A. aRb ⇔ (a,b) ∈ R.</p>
+<table><tr><th>Tính chất</th><th>Điều kiện</th><th>Chứng minh "không"</th></tr>
+<tr><td><b>Phản xạ</b></td><td>(a,a) ∈ R ∀a</td><td>1 phần tử thiếu (a,a)</td></tr>
+<tr><td><b>Đối xứng</b></td><td>aRb ⇒ bRa</td><td>có (a,b), thiếu (b,a)</td></tr>
+<tr><td><b>Phản xứng</b></td><td>aRb ∧ bRa ⇒ a=b</td><td>có (a,b),(b,a), a≠b</td></tr>
+<tr><td><b>Bắc cầu</b></td><td>aRb ∧ bRc ⇒ aRc</td><td>có (a,b),(b,c), thiếu (a,c)</td></tr></table>
+<p>Giả thiết không bao giờ xảy ra ⇒ tính chất <b>đúng</b> (vd a&gt;b phản xứng ✓).</p>
+<table><tr><th>trên ℤ</th><th>PX</th><th>ĐX</th><th>PXứng</th><th>BC</th></tr>
+<tr><td>a&gt;b</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+<tr><td>a=b</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>a≤b</td><td>✓</td><td>✗</td><td>✓</td><td>✓</td></tr>
+<tr><td>a=b+1</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td></tr>
+<tr><td>a+b≤3</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr>
+<tr><td>ab≥0</td><td>✓</td><td>✓</td><td>✗</td><td>✗ (1,0,−1)</td></tr></table>
+
+<h3>Tương đương = PX + ĐX + BC</h3>
+<p>Lớp [a] = {x | aRx}; các lớp <b>rời nhau</b>, hợp = A (phân hoạch).<br>
+a ≡ b (mod 3): [0]={3k}, [1]={3k+1}, [2]={3k+2}. a−b chẵn: 2 lớp chẵn/lẻ.<br>
+Phân hoạch {1,2},{3} → R = {(1,1),(2,2),(1,2),(2,1),(3,3)}.</p>
+<h3>Thứ tự bộ phận = PX + PHẢN XỨNG + BC</h3>
+<p>Toàn phần: mọi cặp so sánh được ((ℤ,≤) ✓; (ℤ⁺,|) ✗ vì 2, 3). Tốt: toàn phần + mọi tập con ≠ ∅ có phần tử nhỏ nhất.</p>
+<p><b>Hasse:</b> ① bỏ vòng (a,a) ② bỏ cạnh có phần tử chen giữa ③ nhỏ dưới, lớn trên ④ bỏ mũi tên.<br>
+{1,2,3,4,6,8,12},| : 1–2, 1–3, 2–4, 2–6, 3–6, 4–8, 4–12, 6–12.</p>
+<table><tr><th>Khái niệm</th><th>Nhận biết trên Hasse</th></tr>
+<tr><td>Cực đại / cực tiểu</td><td>không có cạnh đi lên / đi xuống</td></tr>
+<tr><td>Lớn nhất / nhỏ nhất</td><td>lớn hơn / nhỏ hơn <b>tất cả</b> (có thể không có)</td></tr>
+<tr><td>Cận trên của A</td><td>≥ mọi phần tử A (chia hết: <b>bội chung</b> trong tập)</td></tr>
+<tr><td>Cận dưới của A</td><td>≤ mọi phần tử A (chia hết: <b>ước chung</b> trong tập)</td></tr>
+<tr><td>sup / inf</td><td>cận trên nhỏ nhất / cận dưới lớn nhất</td></tr></table>
+<div class="box ex">{2,4,5,10,12,20,25},| : cực tiểu 2, 5; cực đại 12, 20, 25; không có lớn nhất/nhỏ nhất.<br>
+{2,4,6,9,12,18,27,36,48,60,72},| : CT{2,9} = 18, 36, 72 ⇒ sup = 18; CD{60,72} = 2, 4, 6, 12 ⇒ inf = 12.<br>
+(P({a,b,c}),⊆): Hasse hình lập phương, nhỏ nhất ∅, lớn nhất {a,b,c}.</div>
+
+</div></div>
+</div>
+
+<!-- ===================== MẶT 2 ===================== -->
+<div class="page">
+<h1>CẤU TRÚC RỜI RẠC — TỜ TÓM TẮT (mặt 2)</h1>
+<div class="cols"><div class="col">
+
+<h2>4. ĐẠI SỐ BOOLE</h2>
+<p>B = {0,1}; ưu tiên: <b>bù → tích → tổng</b>.</p>
+<table><tr><th>Luật</th><th>Tổng</th><th>Tích</th></tr>
+<tr><td>Đồng nhất</td><td>x+0=x</td><td>x·1=x</td></tr>
+<tr><td>Bù</td><td>x+<span class="b">x</span>=1</td><td>x·<span class="b">x</span>=0</td></tr>
+<tr><td>Nuốt</td><td>x+1=1; x+x=x</td><td>x·0=0; x·x=x</td></tr>
+<tr><td>Hấp thụ</td><td>x+xy=x</td><td>x(x+y)=x</td></tr>
+<tr><td>Phân phối</td><td>x+yz=(x+y)(x+z)</td><td>x(y+z)=xy+xz</td></tr>
+<tr><td>De Morgan</td><td><span class="b">x+y</span>=<span class="b">x</span>·<span class="b">y</span></td><td><span class="b">xy</span>=<span class="b">x</span>+<span class="b">y</span></td></tr></table>
+<p>Hay dùng: x+<span class="b">x</span>y = x+y · xy+x<span class="b">y</span> = x · (x+y)(x+<span class="b">y</span>) = x.</p>
+
+<h3>Minterm – SOP</h3>
+<p>Minterm: biến = 1 giữ nguyên, = 0 lấy bù (vd 0101 → <span class="b">x</span><sub>1</sub>x<sub>2</sub><span class="b">x</span><sub>3</sub>x<sub>4</sub>).<br>
+<b>SOP</b> = tổng minterm tại các dòng f = 1.<br>
+VD (x+y)<span class="b">z</span>: bộ 010, 100, 110 ⇒ <span class="b">x</span>y<span class="b">z</span> + x<span class="b">y</span><span class="b">z</span> + xy<span class="b">z</span>.</p>
+
+<h3>Mạch cổng</h3>
+<p>NOT = bù · AND = tích · OR = tổng; vẽ từ trong ngoặc ra ngoài.<br>
+Bỏ phiếu ≥ 2/3: <b>xy + xz + yz</b> · XOR: <span class="b">x</span>y + x<span class="b">y</span><br>
+Đèn 2 công tắc: xy + <span class="b">x</span><span class="b">y</span> · 3 công tắc: xyz + x<span class="b">y</span><span class="b">z</span> + <span class="b">x</span>y<span class="b">z</span> + <span class="b">x</span><span class="b">y</span>z.</p>
+
+</div><div class="col"><h3>Bản đồ Karnaugh</h3>
+<p>Nhãn theo <b>mã Gray 00, 01, 11, 10</b>. Cuộn tròn: cột đầu–cuối kề nhau, 4 góc là 1 khối (4 biến).<br>
+Khối hình chữ nhật <b>1, 2, 4, 8</b> ô; khối càng <b>to</b> và càng <b>ít</b> càng tốt; phủ hết ô 1; ô <b>d</b> dùng nếu có lợi, không bắt buộc phủ.<br>
+Đọc khối: giữ biến <b>không đổi</b>. 2 ô bỏ 1 biến, 4 ô bỏ 2, 8 ô bỏ 3.</p>
+<table class="k"><tr><th>3 biến</th><th>yz</th><th>y<span class="b">z</span></th><th><span class="b">y</span><span class="b">z</span></th><th><span class="b">y</span>z</th></tr>
+<tr><th>x</th><td>111</td><td>110</td><td>100</td><td>101</td></tr>
+<tr><th><span class="b">x</span></th><td>011</td><td>010</td><td>000</td><td>001</td></tr></table>
+<div class="box ex">xy<span class="b">z</span>+x<span class="b">y</span><span class="b">z</span>+<span class="b">x</span>yz+<span class="b">x</span><span class="b">y</span><span class="b">z</span> = <b>x<span class="b">z</span> + <span class="b">y</span><span class="b">z</span> + <span class="b">x</span>yz</b><br>
+Ex4 (4 biến) = <b><span class="b">x</span><span class="b">z</span> + <span class="b">y</span><span class="b">z</span> + <span class="b">x</span>yw</b><br>
+Có d: 1 tại 001, 010; d tại 100, 110 ⇒ <b>y<span class="b">z</span> + <span class="b">x</span><span class="b">y</span>z</b><br>
+Σ(0,2,8,10) = <span class="b">y</span><span class="b">w</span> (4 góc) · Σ(0,2,5,7,8,10,13,15) = <span class="b">y</span><span class="b">w</span> + yw</div>
+
+<h3>Quine–McCluskey</h3>
+<ol>
+<li>Viết minterm thành chuỗi bit, <b>nhóm theo số bit 1</b>.</li>
+<li>Gộp 2 chuỗi ở <b>nhóm kề nhau</b> khác đúng 1 bit → thay bằng "−", đánh dấu ✓.</li>
+<li>Lặp lại (dấu "−" phải cùng vị trí).</li>
+<li>Chuỗi <b>không ✓</b> = nguyên nhân nguyên tố.</li>
+<li>Bảng phủ: chọn trước NNNT là cái <b>duy nhất</b> phủ một minterm, rồi phủ phần còn lại ít nhất.</li>
+</ol>
+<div class="box ex">a) 000, 001, 011, 101, 111 → 00−, −−1 ⇒ <b>z + <span class="b">x</span><span class="b">y</span></b><br>
+b) 0001, 0010, 0110, 1010, 0111, 1101, 1110 → 0001, 1101, 011−, −−10 ⇒ <b>z<span class="b">w</span> + <span class="b">x</span>yz + <span class="b">x</span><span class="b">y</span><span class="b">z</span>w + xy<span class="b">z</span>w</b><br>
+Σ(0,2,4,5,6) → −−0, 10− ⇒ <b><span class="b">z</span> + x<span class="b">y</span></b></div>
+<div class="box warn">⚠ Nhãn K-map 00, 01, <b>11, 10</b> (không phải 10, 11) · quên cuộn tròn · khối 3 hoặc 6 ô là sai · cực đại ≠ lớn nhất · Hasse không vẽ cạnh bắc cầu · tương đương cần <b>đối xứng</b>, thứ tự cần <b>phản xứng</b>.</div>
+</div></div>
+</div>
+</body>
+</html>
