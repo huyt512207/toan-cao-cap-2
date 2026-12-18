@@ -31,10 +31,26 @@ th{background:#eee}
 .top button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #888;background:#fff;cursor:pointer}
 @media print{body{background:#fff}.page{margin:0;box-shadow:none;padding:0;width:auto;min-height:0;height:281mm;overflow:hidden}.top{display:none}}
 @media screen and (max-width:820px){.page{width:auto;min-height:auto;margin:8px}.cols{grid-template-columns:1fr}.cols>.col+.col{border-left:0;padding-left:0}body{font-size:11pt}}
+
+@media screen{
+:root[data-theme="dark"] body{background:#121417;color:#e8e6e3}
+:root[data-theme="dark"] .page{background:#1b1e23;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+:root[data-theme="dark"] h1{color:#e8e6e3}
+:root[data-theme="dark"] h2{background:#2c4f7c}
+:root[data-theme="dark"] h3{color:#fb923c}
+:root[data-theme="dark"] .box{border-color:#3a404a}
+:root[data-theme="dark"] .ex{background:#23272e}
+:root[data-theme="dark"] .warn{border-color:#fb923c}
+:root[data-theme="dark"] td,:root[data-theme="dark"] th{border-color:#3a404a}
+:root[data-theme="dark"] th{background:#1f2c40;color:#a5c8f5}
+:root[data-theme="dark"] .cols>.col+.col{border-left-color:#3a404a}
+:root[data-theme="dark"] .top a{color:#a5c8f5}
+:root[data-theme="dark"] .top button{background:#1b1e23;color:#e8e6e3;border-color:#3a404a}
+}
 </style>
 </head>
 <body>
-<div class="top"><a href="./">← Về trang ôn</a><button onclick="print()">🖨 In / Lưu PDF</button></div>
+<div class="top"><a href="./">← Về trang ôn</a><span style="display:flex;gap:8px"><button id="theme">☀️ Nền sáng</button><button onclick="print()">🖨 In / Lưu PDF</button></span></div>
 
 <!-- ===================== MẶT 1 ===================== -->
 <div class="page">
@@ -59,7 +75,7 @@ th{background:#eee}
 <b>VD3</b> bậc 3: a<sub>n</sub>=6a<sub>n−1</sub>−11a<sub>n−2</sub>+6a<sub>n−3</sub> → r³−6r²+11r−6=(r−1)(r−2)(r−3)</div>
 
 <h3>Không thuần nhất: a<sub>n</sub> = c<sub>1</sub>a<sub>n−1</sub> + … + c<sub>k</sub>a<sub>n−k</sub> + F(n)</h3>
-<p><b>ĐL5:</b> <b>a<sub>n</sub> = a<sub>n</sub><sup>(h)</sup> + a<sub>n</sub><sup>(p)</sup></b> với (h): nghiệm của hệ thuần nhất (bỏ F(n)); (p): một nghiệm riêng.. <b>Cộng xong mới thay ĐK đầu.</b></p>
+<p><b>ĐL5:</b> <b>a<sub>n</sub> = a<sub>n</sub><sup>(h)</sup> + a<sub>n</sub><sup>(p)</sup></b> với (h): nghiệm của hệ thuần nhất (bỏ F(n)); (p): một nghiệm riêng. <b>Cộng xong mới thay ĐK đầu.</b></p>
 <p><b>ĐL6:</b> F(n) = (b<sub>t</sub>n<sup>t</sup>+…+b<sub>0</sub>)·s<sup>n</sup> ⇒ a<sub>n</sub><sup>(p)</sup> = <b>n<sup>m</sup></b>(p<sub>t</sub>n<sup>t</sup>+…+p<sub>0</sub>)·s<sup>n</sup>, m = bội của s trong PT đặc trưng (s không là nghiệm ⇒ m = 0). F(n) chỉ là đa thức ⇒ <b>s = 1</b>.</p>
 <table><tr><th>F(n)</th><th>s</th><th>Thử p<sub>n</sub> (s không trùng)</th><th>s trùng bội m</th></tr>
 <tr><td>hằng b</td><td>1</td><td>C</td><td>C·n<sup>m</sup></td></tr>
@@ -166,5 +182,9 @@ b) 0001, 0010, 0110, 1010, 0111, 1101, 1110 → 0001, 1101, 011−, −−10 ⇒
 <div class="box warn">⚠ Nhãn K-map 00, 01, <b>11, 10</b> (không phải 10, 11) · quên cuộn tròn · khối 3 hoặc 6 ô là sai · cực đại ≠ lớn nhất · Hasse không vẽ cạnh bắc cầu · tương đương cần <b>đối xứng</b>, thứ tự cần <b>phản xứng</b>.</div>
 </div></div>
 </div>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');
+function L(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+function st(t){r.setAttribute('data-theme',t);b.textContent=t==='dark'?'☀️ Nền sáng':'🌙 Nền tối';L('ctrr-theme',t)}
+st(L('ctrr-theme')==='light'?'light':'dark');b.onclick=function(){st(r.getAttribute('data-theme')==='dark'?'light':'dark')}})();</script>
 </body>
 </html>
